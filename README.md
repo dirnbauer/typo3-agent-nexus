@@ -178,8 +178,10 @@ Full documentation is in [`Documentation/`](Documentation/Index.rst):
 installation and upgrading, site setup, configuration, one page per protocol,
 the specification versions, the security boundaries and the developer notes.
 
-## License
+## Licence
 
-GPL-2.0-or-later. See [LICENSE](LICENSE). The vendored specification schemas
-under `Tests/Conformance/Schemas` keep their own licences (Apache-2.0, MIT),
-stated next to each set.
+[GNU General Public License, version 2 or later](LICENSE) (SPDX: `GPL-2.0-or-later`).
+
+Copyright (C) 2026 webconsulting GmbH
+
+Third-party material in this package keeps its own licence; each item, its source and its licence text are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -1,6 +1,7 @@
 {
   "name": "@webconsulting/agent-nexus-build",
   "private": true,
+  "license": "GPL-2.0-or-later",
   "description": "Dev-only tooling: renders the Archify protocol diagrams (Build/Diagrams) for the protocol info plugin.",
   "type": "module",
   "scripts": {
