@@ -18,9 +18,13 @@ Requirements
 Install
 =======
 
+Agent Nexus is distributed through GitHub, not Packagist, so register its
+repository first:
+
 ..  code-block:: bash
 
-    composer require webconsulting/agent-nexus
+    composer config repositories.agent-nexus vcs https://github.com/dirnbauer/typo3-agent-nexus.git
+    composer require webconsulting/agent-nexus:^4.1
 
 Then apply the database schema. Agent Nexus adds three tables — the protocol
 objects (:sql:`tx_agentnexus_object`), the traffic log

@@ -31,8 +31,10 @@ because they carry no credentials. What they can do is bounded instead:
 
 *   **Rate limiting per client.** Every endpoint counts requests per IP address
     in a fixed window, with a tighter budget for requests that reach a real
-    model. The limiter fails open when its cache is unavailable: these are demo
-    endpoints, and a broken cache must not take the page down with them.
+    model. When its cache is unavailable, the protocol buckets fail open (these
+    are demo endpoints, and a broken cache must not take the page down with
+    them) and the model buckets fail closed: a denied model call gets the
+    scripted fallback, so paid calls stay bounded.
 *   **Input caps and validation.** Messages and intents are truncated, malformed
     input is refused before any work starts, and every request body is treated
     as untrusted.

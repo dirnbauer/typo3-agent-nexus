@@ -59,8 +59,11 @@ and source. Where two specifications disagree (UCP's `checkout_mandate` pattern 
 
 ## Install
 
+Agent Nexus is distributed through GitHub, not Packagist:
+
 ```bash
-composer require webconsulting/agent-nexus
+composer config repositories.agent-nexus vcs https://github.com/dirnbauer/typo3-agent-nexus.git
+composer require webconsulting/agent-nexus:^4.1
 vendor/bin/typo3 extension:setup
 vendor/bin/typo3 cache:flush
 ```
