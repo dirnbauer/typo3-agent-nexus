@@ -16,6 +16,10 @@ follows [Semantic Versioning](https://semver.org/).
     output (`accessibleDiagram()`, which stops the build if the output changes
     shape); the five diagrams and the lock file are updated, and
     `Tests/JavaScript/DiagramAccessibility.test.mjs` checks them.
+*   The diagram's scroll area and the endpoint table take keyboard focus
+    (`tabindex="0"`, a named region, a focus ring): at 390 px both are wider
+    than the screen, and a keyboard user could not scroll them (axe
+    `scrollable-region-focusable` on all five protocol pages).
 *   README and the installation manual register the GitHub repository before
     `composer require`: the package is not on Packagist, so the bare line did
     not resolve.
