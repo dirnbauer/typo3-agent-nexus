@@ -6,7 +6,7 @@ licence. Each notice travels with the package.
 
 | Item | Upstream | Version | Licence | Where | Ships in the Composer package |
 |---|---|---|---|---|---|
-| [Archify viewer](#archify) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | `208acba` | MIT | `Resources/Public/Diagrams/*.html` | yes |
+| [Archify viewer](#archify) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | 3.2.0 (`208acba`) | MIT | `Resources/Public/Diagrams/*.html` | yes |
 | [JetBrains Mono](#jetbrains-mono) | [JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono) | Google Fonts revision v24 | OFL-1.1 | `Resources/Public/Diagrams/*.html` (embedded WOFF2) | yes |
 | [A2A schemas](#a2a) | [a2aproject/A2A](https://github.com/a2aproject/A2A) | v1.0.1 `3303592` | Apache-2.0 | `Tests/Conformance/Schemas/a2a/` | no (`export-ignore`) |
 | [A2UI schemas](#a2ui) | [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) | `894875d` | Apache-2.0 | `Tests/Conformance/Schemas/a2ui/` | no (`export-ignore`) |
@@ -28,8 +28,9 @@ licence. Each notice travels with the package.
 
 ## Archify viewer
 
-- Source: <https://github.com/tt-a1i/archify>, commit `208acba8d412335185b2056fedf54b3405df43fb`
-  (recorded in `Build/diagrams.lock.json`)
+- Source: <https://github.com/tt-a1i/archify>, version 3.2.0 (tag `v3.2.0`), commit
+  `208acba8d412335185b2056fedf54b3405df43fb` (recorded in `Build/diagrams.lock.json`). Archify
+  adopted Apache-2.0 on 2026-10-25, after this release; check the licence before raising the pin
 - Licence: MIT, Copyright (c) 2026 tt-a1i (Archify), Copyright (c) 2025 Cocoon AI
 - Used in: the viewer markup, styles and script that `Build/render-diagrams.mjs` writes into
   each `Resources/Public/Diagrams/*.html`. The diagram content is webconsulting's own
