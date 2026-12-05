@@ -33,7 +33,8 @@
             it to the diagram; without it the full viewer loads in the frame.
         </f:comment>
         <figure class="anx-info__diagram" data-anx-diagram>
-            <div class="anx-info__diagram-scroll">
+            <f:comment>Both scroll areas take keyboard focus: at 390px the diagram and the table are wider than the screen, and a keyboard user can only scroll what can be focused.</f:comment>
+            <div class="anx-info__diagram-scroll" tabindex="0" role="region" aria-label="{protocol.diagramAlt}">
                 <iframe class="anx-info__diagram-frame"
                         src="{diagramUrl}"
                         data-anx-diagram-frame
@@ -65,7 +66,7 @@
     <f:if condition="{sections.endpoints}">
         <div class="anx-info__block">
             <h3 class="anx-info__h3">Endpoints on this site</h3>
-            <div class="anx-info__table-wrap">
+            <div class="anx-info__table-wrap" tabindex="0" role="region" aria-label="Endpoints on this site">
                 <table class="anx-info__table">
                     <thead>
                         <tr>
