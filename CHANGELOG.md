@@ -4,6 +4,26 @@ All notable changes to Agent Nexus are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 follows [Semantic Versioning](https://semver.org/).
 
+## [4.1.4] — 2026-12-05
+
+### Fixed
+
+*   The root `svg` of every protocol diagram is a named group, no longer an
+    image. An image's children are presentational, so the focusable message
+    rows, legend entries and buttons Archify puts inside it were out of reach
+    for assistive technology (axe `nested-interactive` on the A2A, A2UI, AG-UI,
+    AP2 and UCP pages). `Build/render-diagrams.mjs` applies this to Archify's
+    output (`accessibleDiagram()`, which stops the build if the output changes
+    shape); the five diagrams and the lock file are updated, and
+    `Tests/JavaScript/DiagramAccessibility.test.mjs` checks them.
+*   README and the installation manual register the GitHub repository before
+    `composer require`: the package is not on Packagist, so the bare line did
+    not resolve.
+*   The security page said the rate limiter fails open; since 4.1.3 the model
+    buckets fail closed and only the protocol buckets fail open.
+*   The manual no longer declares the unused `t3tsconfig` inventory, whose
+    address now redirects.
+
 ## [4.1.3] — 2026-10-26
 
 ### Security
