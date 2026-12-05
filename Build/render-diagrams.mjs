@@ -12,14 +12,16 @@
  *
  * Every document must pass Archify's `showcase` quality profile: 9 artifact
  * checks, no composition errors, no warnings. `deliver` then renders the
- * exact validated bytes. Build/diagrams.lock.json records the Archify commit
+ * exact validated bytes, and accessibleDiagram() turns the root <svg> from an
+ * image into a named group (its rows and controls are focusable).
+ * Build/diagrams.lock.json records the Archify commit
  * and the hashes of each source, of this script and of each generated file;
  * Build/check-diagrams.mjs verifies them without node modules or a browser.
  */
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 
@@ -106,6 +108,25 @@ function run(archify, args) {
   }
 }
 
+/**
+ * Archify marks the diagram's root <svg> as role="img", but the interactive
+ * viewer puts focusable message rows, legend entries and buttons inside it.
+ * An image has presentational children, so assistive technology never reaches
+ * them (axe nested-interactive). A named group keeps the title and
+ * description and exposes the controls. Exactly one root must match, so a
+ * changed Archify output stops the build instead of passing silently.
+ */
+export function accessibleDiagram(html) {
+  const root = /<svg\b[^>]*\bdata-reader-fit="[^"]*"[^>]*>/g;
+  const roots = html.match(root) ?? [];
+  if (roots.length !== 1) throw new Error(`expected one Archify diagram root <svg>, found ${roots.length}`);
+  if (!/\srole="img"/.test(roots[0])) {
+    if (/\srole="group"/.test(roots[0])) return html;
+    throw new Error('the Archify diagram root <svg> has neither role="img" nor role="group"');
+  }
+  return html.replace(roots[0], roots[0].replace(/\srole="img"/, ' role="group"'));
+}
+
 export function passesQuality(receipt) {
   const summary = receipt.validation ?? receipt.composition?.summary;
   return receipt.ok === true && summary?.errors === 0 && summary?.warnings === 0;
@@ -151,7 +172,7 @@ function main() {
         throw new Error(`${file} was not delivered:\n  ${diagnostics(delivery).join('\n  ')}`);
       }
       const output = join(OUT, `${key}.html`);
-      copyFileSync(delivered, output);
+      writeFileSync(output, accessibleDiagram(readFileSync(delivered, 'utf8')));
       lock.diagrams[key] = { source: sha(sourceBytes), html: sha(readFileSync(output)) };
       console.log(`${key}: ${output.slice(ROOT.length)}`);
     }
