@@ -39,7 +39,7 @@ final class SeedSiteCommandTest extends AbstractAgentNexusTestCase
             $key = 'page:' . ($slug === 'ag-ui' ? 'agui' : $slug);
             self::assertArrayHasKey($key, $pages, $slug . ' was not created');
             self::assertSame('/' . $slug, $pages[$key]['slug']);
-            // Every page carries a meta description (the QA crawl found none).
+            // Every page carries a meta description (a crawl of the lab's sites found none).
             self::assertNotSame('', trim((string)$pages[$key]['description']), $slug . ' has no description');
             self::assertSame($pages['root']['uid'], $pages[$key]['pid']);
         }
