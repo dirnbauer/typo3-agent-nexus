@@ -62,12 +62,13 @@ final class SeedSiteCommand extends Command
     /**
      * The five protocol pages, each with its demo plugin and its explainer.
      *
-     * @var array<string, array{title: string, slug: string, ctype: string, header: string, intro: string}>
+     * @var array<string, array{title: string, slug: string, description: string, ctype: string, header: string, intro: string}>
      */
     private const PROTOCOL_PAGES = [
         'a2ui' => [
             'title' => 'A2UI',
             'slug' => 'a2ui',
+            'description' => 'An agent describes a form as JSON and TYPO3 renders only the components it knows. Try A2UI in a sandbox on this site.',
             'ctype' => 'agentnexus_inquiry',
             'header' => 'The agent builds the form, TYPO3 renders it',
             'intro' => '<p>A2UI lets an agent describe a form or other interface as JSON, not as HTML. Type what you need in one line, and the agent replies with a surface: a flat list of components. TYPO3 renders only the components it knows and drops everything else before it reaches the page.</p>',
@@ -75,6 +76,7 @@ final class SeedSiteCommand extends Command
         'agui' => [
             'title' => 'AG-UI',
             'slug' => 'ag-ui',
+            'description' => 'AG-UI streams an agent run to the browser as typed events. Watch the reasoning and tool calls, then approve the save.',
             'ctype' => 'agentnexus_assistant',
             'header' => 'Watch the run, then approve it',
             'intro' => '<p>AG-UI sends an agent run to the browser as a stream of typed events. The page shows the agent&rsquo;s reasoning and tool calls as they happen. Before the assistant saves anything, it stops and waits for you to approve.</p>',
@@ -82,6 +84,7 @@ final class SeedSiteCommand extends Command
         'a2a' => [
             'title' => 'A2A',
             'slug' => 'a2a',
+            'description' => 'A2A lets one agent hand a task to another. Read this site\'s Agent Card and delegate a task to its agent over JSON-RPC.',
             'ctype' => 'agentnexus_concierge',
             'header' => 'Delegate a task to the site agent',
             'intro' => '<p>A2A lets one agent hand a task to another. This site publishes an Agent Card, a JSON description of what its agent can do. Another agent reads it, sends a task over JSON-RPC and gets the result back as a named artifact. The concierge below does the same from your browser.</p>',
@@ -89,6 +92,7 @@ final class SeedSiteCommand extends Command
         'ucp' => [
             'title' => 'UCP',
             'slug' => 'ucp',
+            'description' => 'UCP lets a shopping agent build a cart from a real catalogue and wait for your approval. Every checkout here is simulated.',
             'ctype' => 'agentnexus_checkout',
             'header' => 'Let a shopping agent build the cart',
             'intro' => '<p>UCP describes how a shopping agent buys from an online shop. The agent reads the shop&rsquo;s manifest, builds a cart from the real catalogue and stops for your approval. Prices come from the catalogue, never from the model, and every checkout here is simulated.</p>',
@@ -96,6 +100,7 @@ final class SeedSiteCommand extends Command
         'ap2' => [
             'title' => 'AP2',
             'slug' => 'ap2',
+            'description' => 'AP2 proves that a person authorised an agent\'s payment: a signed mandate, a spending cap and two checked signatures.',
             'ctype' => 'agentnexus_trustedsurface',
             'header' => 'Prove the purchase was authorised',
             'intro' => '<p>AP2 proves that a person approved a payment an agent makes. You sign one open mandate that names what the agent may buy and your spending cap. The agent closes it with its own key when it checks out. The site then checks both signatures, the link between them, the merchant and the cap. Mandates here are signed with sandbox keys.</p>',
@@ -110,12 +115,13 @@ final class SeedSiteCommand extends Command
      * hub with the endpoints hidden, which makes it an index of the five
      * specifications rather than another paragraph about them.
      *
-     * @var array<string, array{title: string, slug: string, header: string, intro: string, elements: list<array{suffix: string, ctype: string, header: string, settings: array<string, string>}>}>
+     * @var array<string, array{title: string, slug: string, description: string, header: string, intro: string, elements: list<array{suffix: string, ctype: string, header: string, settings: array<string, string>}>}>
      */
     private const EXTRA_PAGES = [
         'playground' => [
             'title' => 'Playground',
             'slug' => 'playground',
+            'description' => 'All five agent protocol demos on one page: A2UI, AG-UI, A2A, UCP and AP2, each with its own endpoint and sandbox.',
             'header' => 'All five demos on one page',
             'intro' => '<p>Compare how the five protocols behave without leaving the page. The demos share nothing: each one talks to its own endpoint.</p>',
             'elements' => [
@@ -129,6 +135,7 @@ final class SeedSiteCommand extends Command
         'docs' => [
             'title' => 'Docs',
             'slug' => 'docs',
+            'description' => 'The five agent protocol specifications that Agent Nexus implements on TYPO3, with links to each demo and the documentation.',
             'header' => 'Where to read more',
             'intro' => '<p>Agent Nexus does not define these protocols. It implements them. Each card links to a protocol&rsquo;s specification and to its demo on this site. The extension documentation covers installation, the site sets and the endpoints.</p>',
             'elements' => [
@@ -284,6 +291,7 @@ final class SeedSiteCommand extends Command
             $rootUid = $this->upsertRecord('pages', 'root', 0, [
                 'title' => 'Agent Nexus',
                 'slug' => '/',
+                'description' => 'Five agent protocols running on TYPO3: A2UI, AG-UI, A2A, UCP and AP2, each with a live demo in a sandbox.',
                 'doktype' => 1,
                 'is_siteroot' => 1,
                 'hidden' => $hidden ? 1 : 0,
@@ -327,6 +335,8 @@ final class SeedSiteCommand extends Command
             $pageUid = $this->upsertRecord('pages', 'page:' . $key, $rootUid, [
                 'title' => $page['title'],
                 'slug' => '/' . $page['slug'],
+                // The meta description: search results and link previews show it.
+                'description' => $page['description'],
                 'doktype' => 1,
                 'hidden' => $hidden ? 1 : 0,
             ], $dryRun);
@@ -361,7 +371,7 @@ final class SeedSiteCommand extends Command
      * demo plugin and its explainer — so both kinds of page can be seeded by one
      * loop instead of two branches inside it.
      *
-     * @return array<string, array{title: string, slug: string, header: string, intro: string, elements: list<array{suffix: string, ctype: string, header: string, settings: array<string, string>}>}>
+     * @return array<string, array{title: string, slug: string, description: string, header: string, intro: string, elements: list<array{suffix: string, ctype: string, header: string, settings: array<string, string>}>}>
      */
     private function pages(): array
     {
@@ -370,6 +380,7 @@ final class SeedSiteCommand extends Command
             $pages[$protocol] = [
                 'title' => $page['title'],
                 'slug' => $page['slug'],
+                'description' => $page['description'],
                 'header' => $page['header'],
                 'intro' => $page['intro'],
                 'elements' => [

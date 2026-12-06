@@ -39,6 +39,8 @@ final class SeedSiteCommandTest extends AbstractAgentNexusTestCase
             $key = 'page:' . ($slug === 'ag-ui' ? 'agui' : $slug);
             self::assertArrayHasKey($key, $pages, $slug . ' was not created');
             self::assertSame('/' . $slug, $pages[$key]['slug']);
+            // Every page carries a meta description (the QA crawl found none).
+            self::assertNotSame('', trim((string)$pages[$key]['description']), $slug . ' has no description');
             self::assertSame($pages['root']['uid'], $pages[$key]['pid']);
         }
     }
@@ -308,7 +310,7 @@ final class SeedSiteCommandTest extends AbstractAgentNexusTestCase
         $queryBuilder = $this->getConnectionPool()->getQueryBuilderForTable('pages');
         $queryBuilder->getRestrictions()->removeAll();
         $rows = $queryBuilder
-            ->select('uid', 'pid', 'slug', 'doktype', 'is_siteroot', 'title', 'sorting', 'tx_agentnexus_seed_key')
+            ->select('uid', 'pid', 'slug', 'doktype', 'is_siteroot', 'title', 'description', 'sorting', 'tx_agentnexus_seed_key')
             ->from('pages')
             ->where(
                 $queryBuilder->expr()->neq('tx_agentnexus_seed_key', $queryBuilder->createNamedParameter('')),
