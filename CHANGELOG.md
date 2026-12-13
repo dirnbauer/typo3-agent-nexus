@@ -4,6 +4,12 @@ All notable changes to Agent Nexus are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 follows [Semantic Versioning](https://semver.org/).
 
+## [4.1.5] — 2026-12-13
+
+### Fixed
+
+*   Keep the webconsulting light and dark colours when regenerating the five protocol diagrams. Reader-selected styles stay available.
+
 ## [4.1.4] — 2026-12-05
 
 ### Fixed
