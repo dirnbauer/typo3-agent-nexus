@@ -96,7 +96,7 @@ final readonly class LlmClient implements LanguageModel, SingletonInterface
         $promptTokens = $response->usage->promptTokens;
         $completionTokens = $response->usage->completionTokens;
         $cost = $response->usage->getCost() ?? $this->estimateCost($promptTokens, $completionTokens);
-        $truncated = TruncatedAnswer::fromFinishReason($response->finishReason, $maxTokens, $promptTokens, $completionTokens, $cost, $model ?? '');
+        $truncated = TruncatedAnswer::fromFinishReason($response->finishReason, $maxTokens, $promptTokens, $completionTokens, $cost, $response->model ?: ($model ?? ''));
         if ($truncated !== null) {
             throw $truncated;
         }
@@ -111,7 +111,7 @@ final readonly class LlmClient implements LanguageModel, SingletonInterface
             'promptTokens' => $promptTokens,
             'completionTokens' => $completionTokens,
             'cost' => $cost,
-            'model' => $model ?? '',
+            'model' => $response->model ?: ($model ?? ''),
         ];
     }
 
@@ -138,7 +138,7 @@ final readonly class LlmClient implements LanguageModel, SingletonInterface
         $promptTokens = $response->usage->promptTokens;
         $completionTokens = $response->usage->completionTokens;
         $cost = $response->usage->getCost() ?? $this->estimateCost($promptTokens, $completionTokens);
-        $truncated = TruncatedAnswer::fromFinishReason($response->finishReason, $maxTokens, $promptTokens, $completionTokens, $cost, $model ?? '');
+        $truncated = TruncatedAnswer::fromFinishReason($response->finishReason, $maxTokens, $promptTokens, $completionTokens, $cost, $response->model ?: ($model ?? ''));
         if ($truncated !== null) {
             throw $truncated;
         }
@@ -148,7 +148,7 @@ final readonly class LlmClient implements LanguageModel, SingletonInterface
             'promptTokens' => $promptTokens,
             'completionTokens' => $completionTokens,
             'cost' => $cost,
-            'model' => $model ?? '',
+            'model' => $response->model ?: ($model ?? ''),
         ];
     }
 
@@ -156,7 +156,7 @@ final readonly class LlmClient implements LanguageModel, SingletonInterface
      * Stream a text answer chunk by chunk.
      *
      * Uses nr-llm's real streamChat() when the provider supports it; any
-     * failure (unsupported feature, transport error) falls back to a single
+     * failure before the first chunk falls back to a single
      * non-streamed completion whose text is re-chunked server-side so the
      * consumer keeps its streamed UX. Callers must record usage themselves —
      * streamed responses carry no usage statistics.
@@ -180,12 +180,21 @@ final readonly class LlmClient implements LanguageModel, SingletonInterface
             $options = $options->withMaxTokens($maxTokens);
         }
 
+        $started = false;
         try {
             $manager = GeneralUtility::makeInstance(LlmServiceManagerInterface::class);
-            yield from $manager->streamChat($messages, $options);
+            foreach ($manager->streamChat($messages, $options) as $chunk) {
+                if ($chunk !== '') {
+                    $started = true;
+                    yield $chunk;
+                }
+            }
             return;
-        } catch (\Throwable) {
-            // Streaming unsupported or broken mid-flight — degrade below.
+        } catch (\Throwable $failure) {
+            // Never bill a second answer or concatenate it to a partial stream.
+            if ($started) {
+                throw $failure;
+            }
         }
 
         $result = $this->completeText($systemPrompt, $userPrompt, null, $maxTokens);

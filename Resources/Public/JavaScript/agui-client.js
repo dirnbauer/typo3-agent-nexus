@@ -288,7 +288,7 @@ function initAssistant(root) {
           turn.provenance.hidden = false;
           turn.provenance.className = 'agui-asst__provenance' + (event.value.mode === 'llm' ? ' is-live' : '');
           turn.provenance.textContent = event.value.label || (event.value.mode === 'llm' ? 'Live model' : 'Scripted demo');
-          turn.provenance.title = event.value.reason || '';
+          if (event.value.reason) turn.provenance.textContent += ' · ' + event.value.reason;
         }
         break;
       case 'REASONING_START':
@@ -371,7 +371,7 @@ function initAssistant(root) {
       const check = element('span', 'agui-asst__success-check');
       check.setAttribute('aria-hidden', 'true');
       check.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l3 3 6-7"/></svg>';
-      ok.append(check, document.createTextNode(success));
+      ok.append(check, document.createTextNode(result.simulated ? 'Demo complete. No request was sent.' : success));
       turn.ui.appendChild(ok);
     } else if (result && result.status === 'declined') {
       turn.ui.appendChild(element('div', 'agui-asst__note', 'Nothing was sent.'));

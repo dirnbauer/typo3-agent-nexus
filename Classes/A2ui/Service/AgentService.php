@@ -14,6 +14,7 @@ use Webconsulting\AgentNexus\A2ui\Domain\Model\PropertyType;
 use Webconsulting\AgentNexus\A2ui\Domain\Model\Surface;
 use Webconsulting\AgentNexus\A2ui\Domain\Repository\ComponentRegistry;
 use Webconsulting\AgentNexus\Shared\Configuration\ExtensionSettings;
+use Webconsulting\AgentNexus\Shared\Http\RateLimiter;
 use Webconsulting\AgentNexus\Shared\Llm\LanguageModel;
 use Webconsulting\AgentNexus\Shared\Llm\LlmGuard;
 use Webconsulting\AgentNexus\Shared\Llm\TruncatedAnswer;
@@ -55,7 +56,7 @@ final readonly class AgentService
         $notes = [];
         $reason = '';
 
-        $maxTokens = $this->modelBudget($request, $notes);
+        $maxTokens = $this->modelBudget($request, $notes, $reason);
         if ($maxTokens !== false && $intent !== '') {
             $result = $this->fromModel($request, $intent, $maxTokens, $notes, $reason);
             if ($result !== null) {
@@ -154,6 +155,7 @@ final readonly class AgentService
             - Validation: "checks": [{"condition": {"call": "required", "args": {"value": {"path": "/email"}}}, "message": "Enter your email address."}]. Check functions: required, email, regex (args value, pattern), length (value, min or max), numeric (value, min or max).
             - {$headings}
             - TextField "variant": shortText (one line), longText (several lines), number, obscured (a password).
+            - This is a sandbox. Never ask for passwords, credentials, payment details or sensitive personal data.
             - Use only the components and properties listed below. No HTML, no scripts, no links or image URLs you made up. Stay under 25 components. Plain, friendly wording.
 
             Catalogue (* = required)
@@ -170,7 +172,7 @@ final readonly class AgentService
      *
      * @param list<string> $notes
      */
-    private function modelBudget(GenerationRequest $request, array &$notes): int|false|null
+    private function modelBudget(GenerationRequest $request, array &$notes, string &$reason): int|false|null
     {
         if ($request->offline) {
             return false;
@@ -182,12 +184,14 @@ final readonly class AgentService
             return false;
         }
         if (!$request->modelAllowed) {
+            $reason = RateLimiter::MODEL_LIMIT_REASON;
             $notes[] = 'The model budget for this client is used up for now; the built-in generator answered.';
             return false;
         }
         if ($request->public) {
             $verdict = $this->guard->allows('a2ui');
             if (!$verdict['allowed']) {
+                $reason = $verdict['code'] === LlmGuard::DENIED_BUDGET_REACHED ? $verdict['reason'] : '';
                 $notes[] = sprintf('No model call (%s); the built-in generator answered.', $verdict['reason']);
                 return false;
             }

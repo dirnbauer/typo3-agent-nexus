@@ -77,7 +77,7 @@ final readonly class AgentEndpoint
         $settings = $input->widget !== null
             ? $this->pluginSettings->forContentElement($input->widget['ce'], 'agentnexus_checkout')
             : [];
-        $modelAllowed = !in_array($settings['use_llm'] ?? '1', ['0', 0, false], true);
+        $modelAllowed = $settings !== [] && !in_array($settings['use_llm'] ?? '1', ['0', 0, false, ''], true);
 
         $session = new AgentSession(
             $match->origin,

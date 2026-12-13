@@ -76,7 +76,7 @@
         "typo3/cms": {
             "extension-key": "agent_nexus",
             "web-dir": ".Build/Web",
-            "version": "4.1.5",
+            "version": "4.2.0",
             "Package": {
                 "providesPackages": {}
             }

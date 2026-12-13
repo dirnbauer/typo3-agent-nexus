@@ -51,7 +51,7 @@ Apply for an open role</default>
                             <type>text</type>
                             <cols>48</cols>
                             <rows>2</rows>
-                            <default>Thank you. We have received your request and will reply soon.</default>
+                            <default>Your demo submission was recorded. No email was sent.</default>
                         </config>
                     </settings.success_message>
                     <settings.accent>

@@ -176,11 +176,13 @@ final readonly class TaskRunner
         $skill = $this->skills->get($skillId);
         $text = null;
         $model = '';
-        $fallback = '';
+        $fallback = $context->modelFallback;
         if ($context->useModel && ($request !== '' || $answer !== '')) {
             try {
                 $completion = $this->languageModel->completeText(
                     'You are the "' . $skill['name'] . '" skill of a website agent. '
+                    . 'Use the supplied text and facts only. Never claim to have visited a URL or sent an email. '
+                    . 'If there is no source text for a summary, clearly label the example summary as a sample. '
                     . 'Produce the deliverable for the request as concise markdown (no preamble, no code fences), '
                     . 'matching the tone and shape of this example deliverable: ' . $skill['artifactText'],
                     trim($request . ($answer !== '' ? "\nAdditional detail: " . $answer : '')),

@@ -4,6 +4,19 @@ All notable changes to Agent Nexus are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 follows [Semantic Versioning](https://semver.org/).
 
+## [4.2.0] — 2026-12-13
+
+### Added
+
+*   AG-UI adapts the comparison and approval to team size and recognises consultation requests.
+*   A shared per-address limit covers all five public AI demos. A lock protects concurrent updates. Visitors see when the live allowance runs out.
+
+### Fixed
+
+*   Report the model returned by the provider. Keep a partial stream from triggering a second answer.
+*   Require an enabled checkout widget for model-written UCP recommendations.
+*   Explain demo submissions and approvals without promising a real email.
+
 ## [4.1.5] — 2026-12-13
 
 ### Fixed

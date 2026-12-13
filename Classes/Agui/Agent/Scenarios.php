@@ -49,6 +49,56 @@ final class Scenarios
     }
 
     /**
+     * The widget's configured preset is a default. Let a visitor change
+     * the task without changing the preset in TYPO3. Only catalogue facts
+     * enter the approval, even when a model phrases the response.
+     */
+    public function forVisitor(string $preset, string $question): Scenario
+    {
+        if (preg_match('/\b(call|consultation|meeting|appointment)\b/i', $question) === 1) {
+            return $this->all()['support'];
+        }
+        if (preg_match('/\b([1-9][0-9]{0,5})[ -]*(?:people|persons?|users?|seats?|editors?|employees|team members?)\b|\bteam of ([1-9][0-9]{0,5})\b/i', $question, $match) === 1) {
+            $seats = (int)($match[2] ?? $match[1]);
+            if ($seats > 15) {
+                return $this->all()['support'];
+            }
+            return $this->plan($seats);
+        }
+        return $this->resolve($preset, Audience::Site, $question);
+    }
+
+    private function plan(int $seats): Scenario
+    {
+        $plans = [
+            ['name' => 'Starter', 'price' => 0, 'seats' => 2],
+            ['name' => 'Team', 'price' => 39, 'seats' => 5],
+            ['name' => 'Business', 'price' => 79, 'seats' => 15],
+        ];
+        $plan = $plans[$seats <= 2 ? 0 : ($seats <= 5 ? 1 : 2)];
+        $name = $plan['name'];
+        $price = $plan['price'];
+        $capacity = $plan['seats'];
+        return new Scenario(
+            id: 'plan',
+            audience: Audience::Site,
+            reasoning: "Compare plans for a team of {$seats}. The smallest plan with enough seats is {$name}.",
+            answer: "For a team of {$seats}, the {$name} plan includes {$capacity} seats for €{$price} a month. Here is a comparison.",
+            tool: 'confirm_booking',
+            toolArgs: ['plan' => $name, 'price' => $price, 'currency' => 'EUR', 'seats' => $capacity],
+            approvalPrompt: "Confirm your request for the {$name} plan.",
+            doneText: 'Your plan request was sent.',
+            simulatedNote: 'Approval recorded for this demo. No email was sent.',
+            declinedText: 'No problem. I sent nothing.',
+            state: ['selection' => null],
+            stateDelta: [['op' => 'replace', 'path' => '/selection', 'value' => $name]],
+            activity: ['recommended' => $name, 'currency' => 'EUR', 'period' => 'month', 'plans' => $plans],
+            contactFields: ['name', 'email'],
+            defaultMessage: 'I need a plan for a team of five, under €50 a month.',
+        );
+    }
+
+    /**
      * @return array<string, Scenario>
      */
     private function all(): array
@@ -69,32 +119,7 @@ final class Scenarios
     private function site(): array
     {
         return [
-            new Scenario(
-                id: 'plan',
-                audience: Audience::Site,
-                reasoning: 'They need a plan for five people under €50 a month. The Team plan at €39 fits. I will show a comparison and ask before I send anything.',
-                answer: 'For a team of five under €50, the Team plan fits best at €39 a month. Here is a comparison.',
-                tool: 'confirm_booking',
-                toolArgs: ['plan' => 'Team', 'price' => 39, 'currency' => 'EUR', 'seats' => 5],
-                approvalPrompt: 'Confirm and send your request for the Team plan to our team.',
-                doneText: 'Thanks. Your request for the Team plan was sent to our team.',
-                simulatedNote: 'This is a demo, so nothing left this site.',
-                declinedText: 'No problem. I sent nothing.',
-                state: ['selection' => null],
-                stateDelta: [['op' => 'replace', 'path' => '/selection', 'value' => 'Team']],
-                activity: [
-                    'recommended' => 'Team',
-                    'currency' => 'EUR',
-                    'period' => 'month',
-                    'plans' => [
-                        ['name' => 'Starter', 'price' => 0, 'seats' => 2],
-                        ['name' => 'Team', 'price' => 39, 'seats' => 5],
-                        ['name' => 'Business', 'price' => 79, 'seats' => 15],
-                    ],
-                ],
-                contactFields: ['name', 'email'],
-                defaultMessage: 'I need a plan for a team of five, under €50 a month.',
-            ),
+            $this->plan(5),
             new Scenario(
                 id: 'support',
                 audience: Audience::Site,
@@ -104,7 +129,7 @@ final class Scenarios
                 toolArgs: ['action' => 'book_consultation', 'length' => '30 minutes'],
                 approvalPrompt: 'Confirm and send your consultation request to our team.',
                 doneText: 'Done. Your consultation request was sent. We will contact you soon.',
-                simulatedNote: 'This is a demo, so nothing left this site.',
+                simulatedNote: 'Approval recorded for this demo. No email was sent.',
                 declinedText: 'No problem. I sent nothing.',
                 contactFields: ['name', 'email', 'preferredTime'],
                 defaultMessage: 'Book an introductory call.',

@@ -194,6 +194,7 @@ final class AgentServiceTest extends UnitTestCase
     {
         $result = $this->agent(model: ['components' => []])->generate(new GenerationRequest('a contact form', modelAllowed: false));
 
+        self::assertStringContainsString('Live AI limit reached', $result->provenance()['reason'] ?? '');
         self::assertContains('The model budget for this client is used up for now; the built-in generator answered.', $result->notes);
     }
 

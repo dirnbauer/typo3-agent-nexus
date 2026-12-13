@@ -23,7 +23,7 @@ use Webconsulting\AgentNexus\A2ui\Http\A2uiProblem;
  */
 final readonly class ActionHandler
 {
-    public const string DEFAULT_CONFIRMATION = 'Thank you. We have received your request and will reply soon.';
+    public const string DEFAULT_CONFIRMATION = 'Your demo submission was recorded. No email was sent.';
 
     /** Summary lines shown on the confirmation, at most. */
     private const int MAX_SUMMARY = 8;

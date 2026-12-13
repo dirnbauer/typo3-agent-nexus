@@ -55,17 +55,24 @@ final readonly class CallContextFactory
         $capture?->via(Channel::Widget);
         $settings = $this->pluginSettings->forContentElement($widget['ce'], self::CONCIERGE_CTYPE);
         $wantsModel = $settings !== [] && $this->flag($settings, 'use_llm');
-        $useModel = $wantsModel
-            && $this->llmGuard->allows('a2a')['allowed']
-            && $this->rateLimiter->passes($request, 'a2a.llm', self::MODEL_LIMIT, self::MODEL_WINDOW);
+        $fallback = '';
+        if ($wantsModel) {
+            $verdict = $this->llmGuard->allows('a2a');
+            if (!$verdict['allowed']) {
+                $fallback = $verdict['reason'];
+            } elseif (!$this->rateLimiter->passes($request, 'a2a.llm', self::MODEL_LIMIT, self::MODEL_WINDOW)) {
+                $fallback = RateLimiter::MODEL_LIMIT_REASON;
+            }
+        }
 
         return new CallContext(
             Channel::Widget,
             $this->widgetContext->storagePid($widget['page']),
-            $useModel,
+            $wantsModel && $fallback === '',
             $this->flag($settings, 'show_rationale'),
             $this->llmGuard->maxOutputTokens(Protocol::A2a),
             $capture,
+            $fallback,
         );
     }
 

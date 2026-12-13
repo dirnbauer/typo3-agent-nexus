@@ -123,6 +123,13 @@ protocol with its method, path and binding.
 | `aguiReallyApply` | `0` | Keep off: approved writes are simulated |
 | `ucpReallyApply` | `0` | Keep off: every checkout is simulated |
 
+The public demos share a limit of 12 model-backed requests per IP address in
+10 minutes, alongside the individual protocol limits and daily budget.
+A2A may route and write within one request. After the limit, the widgets
+continue with labelled examples. Use fictional data when trying the demos.
+An AG-UI question such as "Which plan fits 12 people?" selects Business
+from the catalogue. "Book a call" opens a separate consultation approval.
+
 Schedule the cleanup daily, from cron or the scheduler's *Execute console
 commands* task:
 

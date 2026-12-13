@@ -151,7 +151,7 @@ function initConcierge(root) {
     const metadata = artifact.metadata || {};
     const source = metadata.writtenBy === 'model'
       ? 'Live model' + (metadata.model ? ' · ' + metadata.model : '')
-      : (metadata.writtenBy === 'script' ? 'Scripted demo' : '');
+      : (metadata.writtenBy === 'script' ? 'Scripted demo' + (metadata.fallback ? ' · ' + metadata.fallback : '') : '');
     block.innerHTML = '<div class="a2a-cc__artifact-head">' + ICONS.file
       + ' <span class="a2a-cc__artifact-name">' + esc(artifact.name || 'artifact') + '</span>'
       + (source ? '<span class="a2a-cc__artifact-source">' + esc(source) + '</span>' : '')

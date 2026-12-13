@@ -154,7 +154,7 @@ final readonly class AgentRunner
             $result = $this->applier->apply($scenario, $approval);
             $simulated = ($result['simulated'] ?? false) === true;
             $toolResult = ['status' => $result['status'], 'simulated' => $simulated];
-            $text = $scenario->doneText . ($simulated ? ' ' . $scenario->simulatedNote : '');
+            $text = $simulated ? $scenario->simulatedNote : $scenario->doneText;
         } else {
             $result = $this->applier->decline($scenario, $approval);
             $toolResult = ['status' => 'declined', 'decision' => $approval->decision];

@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Cache\Frontend\FrontendInterface;
 use TYPO3\CMS\Core\Http\ServerRequest;
+use TYPO3\CMS\Core\Locking\LockFactory;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 use Webconsulting\AgentNexus\Shared\Http\RateLimiter;
 
@@ -96,6 +97,41 @@ final class RateLimiterTest extends UnitTestCase
         self::assertFalse($subject->passes($this->requestFrom('203.0.113.10'), 'a2ui.llm', 10, 60));
         self::assertFalse($subject->passes($this->requestFrom('203.0.113.10'), 'agui.llm', 10, 60));
         self::assertTrue($subject->passes($this->requestFrom('203.0.113.10'), 'agui', 10, 60), 'Protocol buckets still fail open.');
+    }
+
+    #[Test]
+    public function modelRequestsShareOneAllowanceWithoutBlockingTheDemos(): void
+    {
+        $now = 1000;
+        $subject = new RateLimiter($this->cacheManager($this->countingCache()), static function () use (&$now): int {
+            return $now;
+        });
+        $request = $this->requestFrom('203.0.113.10');
+        self::assertTrue($subject->passes($request, 'a2ui.llm', 1, 600));
+        self::assertFalse($subject->passes($request, 'a2ui.llm', 1, 600));
+        for ($i = 1; $i < RateLimiter::SHARED_MODEL_LIMIT; ++$i) {
+            self::assertTrue($subject->passes($request, $i % 2 ? 'ucp.llm' : 'agui.llm', 8, 600));
+        }
+        self::assertFalse($subject->passes($request, 'a2a.llm', 8, 600));
+        self::assertTrue($subject->passes($request, 'a2a', 8, 600));
+        self::assertTrue($subject->passes($this->requestFrom('203.0.113.11'), 'a2a.llm', 8, 600));
+        $now += RateLimiter::SHARED_MODEL_WINDOW;
+        self::assertTrue($subject->passes($request, 'a2a.llm', 8, 600));
+    }
+
+    #[Test]
+    public function modelRequestsRequireAWorkingLockAndPersistentCounter(): void
+    {
+        $locks = self::createStub(LockFactory::class);
+        $locks->method('createLocker')->willThrowException(new \RuntimeException('Lock unavailable'));
+        $subject = new RateLimiter($this->cacheManager($this->countingCache()), locks: $locks);
+        $request = $this->requestFrom('203.0.113.10');
+        self::assertFalse($subject->passes($request, 'ucp.llm', 8, 600));
+        self::assertTrue($subject->passes($request, 'ucp', 8, 600));
+
+        $cache = self::createStub(FrontendInterface::class);
+        $cache->method('get')->willReturn(false);
+        self::assertFalse((new RateLimiter($this->cacheManager($cache)))->passes($request, 'agui.llm', 8, 600));
     }
 
     private function requestFrom(string $ip): ServerRequest

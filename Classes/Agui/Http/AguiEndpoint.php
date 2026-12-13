@@ -129,7 +129,7 @@ final readonly class AguiEndpoint
     private function llmPlan(ServerRequestInterface $request, RunInput $input, array $settings): array
     {
         $useLlm = $settings['use_llm'] ?? '1';
-        if ($settings === [] || $input->lastUserText() === '' || $useLlm === '0' || $useLlm === 0 || $useLlm === false) {
+        if ($settings === [] || $input->lastUserText() === '' || $useLlm === '' || $useLlm === '0' || $useLlm === 0 || $useLlm === false) {
             return [null, ''];
         }
         $guard = $this->llmGuard->allows('agui');
@@ -137,7 +137,7 @@ final readonly class AguiEndpoint
             return [null, $guard['reason']];
         }
         if (!$this->rateLimiter->passes($request, 'agui.llm', self::RATE_LIMIT_LLM, self::RATE_WINDOW)) {
-            return [null, 'model rate limit reached'];
+            return [null, RateLimiter::MODEL_LIMIT_REASON];
         }
         $prompt = is_string($settings['llm_system_prompt'] ?? null) ? trim($settings['llm_system_prompt']) : '';
         $maxTokens = is_numeric($settings['llm_max_tokens'] ?? null) ? (int)$settings['llm_max_tokens'] : null;

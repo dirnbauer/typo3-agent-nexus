@@ -7,6 +7,7 @@ namespace Webconsulting\AgentNexus\Agui\Service;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Core\Core\Environment;
+use Webconsulting\AgentNexus\Agui\Agent\Audience;
 use Webconsulting\AgentNexus\Agui\Agent\Scenario;
 use Webconsulting\AgentNexus\Agui\Agent\Scenarios;
 use Webconsulting\AgentNexus\Agui\Event\EventFactory;
@@ -19,6 +20,7 @@ use Webconsulting\AgentNexus\Shared\Store\ObjectFilter;
 use Webconsulting\AgentNexus\Shared\Store\ObjectKind;
 use Webconsulting\AgentNexus\Shared\Store\ObjectStore;
 use Webconsulting\AgentNexus\Shared\Store\ProtocolObject;
+use Webconsulting\AgentNexus\Shared\Traffic\Channel;
 
 /**
  * Runs one AG-UI run for either endpoint — the public one and the backend
@@ -71,7 +73,9 @@ final readonly class RunService
                     $open->objectId,
                 ));
             }
-            $scenario = $this->scenarios->resolve($plan->preset, $plan->audience, $input->lastUserText());
+            $scenario = $plan->channel === Channel::Widget && $plan->audience === Audience::Site
+                ? $this->scenarios->forVisitor($plan->preset, $input->lastUserText())
+                : $this->scenarios->resolve($plan->preset, $plan->audience, $input->lastUserText());
             $events = $this->runner->propose($input, $scenario, $plan->llm, $plan->scriptedReason);
             $note = '';
             $detail = $input->lastUserText() !== '' ? $input->lastUserText() : $scenario->defaultMessage;

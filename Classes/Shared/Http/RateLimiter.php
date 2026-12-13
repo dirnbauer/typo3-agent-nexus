@@ -6,14 +6,16 @@ namespace Webconsulting\AgentNexus\Shared\Http;
 
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Cache\CacheManager;
+use TYPO3\CMS\Core\Locking\LockFactory;
 use TYPO3\CMS\Core\SingletonInterface;
 
 /**
  * Per-client fixed-window rate limiting for the public endpoints.
  *
- * Buckets are independent counters, conventionally `<protocol>` for a
+ * Protocol buckets are independent counters, conventionally `<protocol>` for a
  * protocol's requests and `<protocol>.llm` for the tighter budget of requests
- * that reach a real model. A window starts with a client's first request and
+ * that reach a real model. All model buckets also share one client limit.
+ * A window starts with a client's first request and
  * ends `$windowSeconds` later, however many requests follow: the entry keeps
  * its end, so counting a request never extends it.
  *
@@ -30,36 +32,64 @@ final readonly class RateLimiter implements SingletonInterface
 
     public const string MODEL_BUCKET_SUFFIX = '.llm';
 
+    public const int SHARED_MODEL_LIMIT = 12;
+    public const int SHARED_MODEL_WINDOW = 600;
+    public const string MODEL_LIMIT_REASON = 'Live AI limit reached. Try again in 10 minutes.';
+
     /**
      * @param (\Closure(): int)|null $clock the current Unix time; tests pass their own
      */
     public function __construct(
         private CacheManager $cacheManager,
         private ?\Closure $clock = null,
+        private LockFactory $locks = new LockFactory(),
     ) {}
 
     public function passes(ServerRequestInterface $request, string $bucket, int $limit, int $windowSeconds): bool
     {
         $ip = (string)($request->getServerParams()['REMOTE_ADDR'] ?? 'unknown');
-        $key = 'rl_' . preg_replace('/[^a-z0-9_]/i', '_', $bucket) . '_' . sha1($ip);
+        $client = sha1($ip);
+        $model = str_ends_with($bucket, self::MODEL_BUCKET_SUFFIX);
+        $key = 'rl_' . preg_replace('/[^a-z0-9_]/i', '_', $bucket) . '_' . $client;
         try {
-            $cache = $this->cacheManager->getCache(self::CACHE);
-            $now = $this->now();
-            $count = 0;
-            $endsAt = $now + max(1, $windowSeconds);
-            $window = $cache->get($key);
-            if (is_array($window) && is_int($window['endsAt'] ?? null) && $window['endsAt'] > $now) {
-                $count = is_int($window['count'] ?? null) ? $window['count'] : 0;
-                $endsAt = $window['endsAt'];
+            // A bounded number of locks covers all clients. Only the counter
+            // update needs a lock, never the model call or the event stream.
+            $lock = $this->locks->createLocker('agentnexus-rl-' . substr($client, 0, 2));
+            if (!$lock->acquire()) {
+                return !$model;
             }
-            if ($count >= $limit) {
-                return false;
+            try {
+                $cache = $this->cacheManager->getCache(self::CACHE);
+                $now = $this->now();
+                $counters = [$key => [$limit, $windowSeconds]];
+                if ($model) {
+                    $counters['rl_shared_model_' . $client] = [self::SHARED_MODEL_LIMIT, self::SHARED_MODEL_WINDOW];
+                }
+                $updates = [];
+                foreach ($counters as $id => [$maximum, $seconds]) {
+                    $entry = $cache->get($id);
+                    $active = is_array($entry) && is_int($entry['endsAt'] ?? null) && $entry['endsAt'] > $now;
+                    $endsAt = $active ? $entry['endsAt'] : $now + max(1, $seconds);
+                    $count = $active && is_int($entry['count'] ?? null) ? $entry['count'] : 0;
+                    if ($count >= $maximum) {
+                        return false;
+                    }
+                    $updates[$id] = ['count' => $count + 1, 'endsAt' => $endsAt];
+                }
+                // Refused requests consume neither allowance.
+                foreach ($updates as $id => $entry) {
+                    $cache->set($id, $entry, [], $entry['endsAt'] - $now);
+                    if ($model && $cache->get($id) !== $entry) {
+                        return false;
+                    }
+                }
+                return true;
+            } finally {
+                $lock->release();
             }
-            $cache->set($key, ['count' => $count + 1, 'endsAt' => $endsAt], [], $endsAt - $now);
         } catch (\Throwable) {
-            return !str_ends_with($bucket, self::MODEL_BUCKET_SUFFIX);
+            return !$model;
         }
-        return true;
     }
 
     private function now(): int

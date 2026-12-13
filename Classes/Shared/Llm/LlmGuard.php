@@ -71,7 +71,8 @@ final readonly class LlmGuard implements SingletonInterface
             return ['allowed' => false, 'reason' => sprintf('%s LLM disabled', $protocol), 'code' => self::DENIED_PROTOCOL_DISABLED];
         }
 
-        $budget = (float)($config['llmDailyBudget'] ?? 0);
+        $configured = $config['llmDailyBudget'] ?? null;
+        $budget = is_numeric($configured) && (float)$configured >= 0 ? (float)$configured : 2.0;
         if ($budget > 0 && $this->usageTracker->getCostToday() >= $budget) {
             return ['allowed' => false, 'reason' => 'daily LLM budget reached', 'code' => self::DENIED_BUDGET_REACHED];
         }

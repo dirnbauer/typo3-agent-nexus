@@ -24,6 +24,7 @@ final readonly class CallContext
         public bool $showRationale = true,
         public int $maxOutputTokens = 400,
         public ?TrafficCapture $capture = null,
+        public string $modelFallback = '',
     ) {}
 
     /** Link the traffic log entry of this request to a task. */

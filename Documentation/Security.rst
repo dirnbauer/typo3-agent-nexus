@@ -31,7 +31,12 @@ because they carry no credentials. What they can do is bounded instead:
 
 *   **Rate limiting per client.** Every endpoint counts requests per IP address
     in a fixed window, with a tighter budget for requests that reach a real
-    model. When its cache is unavailable, the protocol buckets fail open (these
+    model. Each address can start up to 12 model-backed requests across all
+    protocols in 10 minutes. A2UI and AG-UI each allow at most eight, the
+    others ten. An A2A request can include both routing and writing. The
+    counters share a TYPO3 lock for the duration of the cache update.
+    This limit covers one server. Use a shared gateway limit for a cluster.
+    When its cache is unavailable, the protocol buckets fail open (these
     are demo endpoints, and a broken cache must not take the page down with
     them) and the model buckets fail closed: a denied model call gets the
     scripted fallback, so paid calls stay bounded.

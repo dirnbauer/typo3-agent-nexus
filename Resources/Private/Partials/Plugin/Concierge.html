@@ -21,6 +21,7 @@
             <f:if condition="{settings.intro}">
                 <p class="a2a-cc__intro">{settings.intro}</p>
             </f:if>
+            <p class="a2a-cc__intro">Paste a short sample to summarise or ask for an onboarding plan. Use fictional data. Prompts may go to an AI provider. Email drafts stay here.</p>
         </div>
 
         <div class="a2a-cc__skills" data-a2a-skills role="group" aria-label="Skill to delegate">
@@ -38,7 +39,7 @@
             <span class="a2a-cc__bar-icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H8l-3.5 3v-3H3a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z"/></svg>
             </span>
-            <input type="text" class="a2a-cc__input" data-a2a-intent placeholder="{settings.placeholder}" aria-label="Describe the task" />
+            <input type="text" class="a2a-cc__input" data-a2a-intent maxlength="600" placeholder="{settings.placeholder}" aria-label="Describe the task" />
             <button type="submit" class="a2a-cc__go" data-a2a-send>
                 <span>Delegate</span>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>

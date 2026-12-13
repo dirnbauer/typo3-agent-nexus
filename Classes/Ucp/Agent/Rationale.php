@@ -49,11 +49,15 @@ final readonly class Rationale
     public function explain(Intent $intent, array $products, string $total, string $wish, bool $modelAllowed, ?ServerRequestInterface $request): array
     {
         $scripted = ['text' => $intent->rationale(), 'mode' => 'scripted', 'label' => 'Scripted demo', 'model' => '', 'usage' => []];
-        if (!$modelAllowed || $request === null || !$this->guard->allows('ucp')['allowed']) {
+        if (!$modelAllowed || $request === null) {
             return $scripted;
         }
+        $verdict = $this->guard->allows('ucp');
+        if (!$verdict['allowed']) {
+            return $verdict['code'] === LlmGuard::DENIED_BUDGET_REACHED ? $scripted + ['reason' => $verdict['reason']] : $scripted;
+        }
         if (!$this->rateLimiter->passes($request, self::RATE_BUCKET, self::RATE_LIMIT, self::RATE_WINDOW)) {
-            return $scripted;
+            return $scripted + ['reason' => RateLimiter::MODEL_LIMIT_REASON];
         }
 
         try {
@@ -101,7 +105,7 @@ final readonly class Rationale
         return [
             'text' => $text,
             'mode' => 'llm',
-            'label' => 'Live model · ' . $completion['model'],
+            'label' => $completion['model'] !== '' ? 'Live model · ' . $completion['model'] : 'Live model',
             'model' => $completion['model'],
             'usage' => [$usage],
         ];

@@ -138,6 +138,10 @@ final readonly class SurfaceService
         $settings = $widget !== null ? $this->pluginSettings->forContentElement($widget['ce'], self::WIDGET_CTYPE) : [];
         $confirmation = is_string($settings['success_message'] ?? null) ? $settings['success_message'] : '';
 
+        // Previously seeded demos promised a reply even though no mail is sent.
+        if ($confirmation === 'Thank you. We have received your request and will reply soon.') {
+            $confirmation = ActionHandler::DEFAULT_CONFIRMATION;
+        }
         $sent = $this->listOf($object->payload['messages'] ?? null);
         $outcome = $this->handler->answer($message, $sent, $confirmation);
 
