@@ -127,6 +127,51 @@ export function accessibleDiagram(html) {
   return html.replace(roots[0], roots[0].replace(/\srole="img"/, ' role="group"'));
 }
 
+/** Keep the viewer and its SVG export on the webconsulting palette.
+ * Only replace Classic, leaving explicitly selected reader presets intact.
+ */
+export function webconsultingTheme(html) {
+  function palette(dark) {
+    const ink = dark ? '#eef6f9' : '#123340';
+    const secondary = dark ? '#c4dce5' : '#244f5e';
+    const muted = dark ? '#8cb0be' : '#456e7d';
+    const petrol = dark ? '#74d4ef' : '#145e74';
+    const edge = dark ? '#2ea1c2' : '#1b7a95';
+    const panel = dark ? '#161d20' : '#ffffff';
+    const line = dark ? '#2a4752' : '#c2dfe8';
+    const soft = dark ? '#192429' : '#f2f8fa';
+    const tint = dark ? '#21323a' : '#e2f1f6';
+    const active = dark ? '#1d4959' : '#cde8f0';
+    const vars = {
+      bg: dark ? '#111618' : '#ffffff', grid: line, 'canvas-dot': line,
+      text: ink, 'text-muted': secondary, 'text-dim': muted, 'text-faint': muted,
+      panel, 'panel-border': line, 'lane-fill': soft, 'lane-stroke': line,
+      arrow: muted, 'arrow-emphasis': petrol, mask: panel,
+      'toolbar-bg': panel, 'toolbar-border': line, 'toolbar-text': ink,
+      'toolbar-hover': tint, 'toolbar-menu-bg': panel,
+    };
+    for (const [role, fill, stroke] of [
+      ['frontend', soft, edge], ['backend', active, petrol], ['database', tint, petrol],
+      ['cloud', tint, edge], ['security', active, petrol], ['messagebus', soft, petrol],
+      ['external', panel, muted],
+    ]) {
+      vars[role + '-fill'] = fill;
+      vars[role + '-stroke'] = stroke;
+    }
+    return Object.entries(vars).map(([name, value]) => '      --' + name + ': ' + value + ';').join('\n');
+  }
+  for (const theme of ['dark', 'light']) {
+    const selector = '    [data-theme="' + theme + '"] {\n';
+    const start = html.indexOf(selector);
+    const end = html.indexOf('\n    }', start);
+    if (start < 0 || end < 0 || !html.slice(start, end).includes('--toolbar-menu-bg:')) {
+      throw new Error('Missing Archify Classic palette for ' + theme);
+    }
+    html = html.slice(0, start + selector.length) + palette(theme === 'dark') + html.slice(end);
+  }
+  return html;
+}
+
 export function passesQuality(receipt) {
   const summary = receipt.validation ?? receipt.composition?.summary;
   return receipt.ok === true && summary?.errors === 0 && summary?.warnings === 0;
@@ -172,7 +217,7 @@ function main() {
         throw new Error(`${file} was not delivered:\n  ${diagnostics(delivery).join('\n  ')}`);
       }
       const output = join(OUT, `${key}.html`);
-      writeFileSync(output, accessibleDiagram(readFileSync(delivered, 'utf8')));
+      writeFileSync(output, webconsultingTheme(accessibleDiagram(readFileSync(delivered, 'utf8'))));
       lock.diagrams[key] = { source: sha(sourceBytes), html: sha(readFileSync(output)) };
       console.log(`${key}: ${output.slice(ROOT.length)}`);
     }
