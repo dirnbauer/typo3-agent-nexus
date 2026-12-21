@@ -174,7 +174,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     [data-theme="dark"] {
       --bg: #111618;
       --grid: #2a4752;
-      --canvas-dot: #2a4752;
       --text: #eef6f9;
       --text-muted: #c4dce5;
       --text-dim: #8cb0be;
@@ -210,7 +209,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     [data-theme="light"] {
       --bg: #ffffff;
       --grid: #c2dfe8;
-      --canvas-dot: #c2dfe8;
       --text: #123340;
       --text-muted: #244f5e;
       --text-dim: #456e7d;
@@ -3488,9 +3486,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     /* Classic previews the canvas it will actually produce in this theme. */
     [data-theme="light"] .preset-option-swatch.classic {
-      background:
-        radial-gradient(circle at 1px 1px, #d9dee5 0.6px, transparent 0.9px) 0 0 / 5px 5px,
-        #ffffff;
+      background: var(--panel);
     }
     [data-theme="light"] .preset-option-swatch.classic::before {
       border-color: #1b87a3;
@@ -4151,13 +4147,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .t-edge-security { fill: var(--security-stroke); }
     .t-edge-dashed   { fill: var(--database-stroke); }
 
-    /* Classic canvas: a quiet dot field replaces drafting grid lines, and nodes
-       read as lifted cards with hairline strokes. Paint only; authored geometry,
-       hit areas and exports keep their canonical shapes. */
     html[data-preset="classic"] .diagram-container {
-      background:
-        radial-gradient(circle at 1px 1px, var(--canvas-dot) 1px, transparent 1.4px) 0 0 / 20px 20px,
-        var(--panel);
+      background: var(--panel);
     }
     html[data-preset="classic"] .diagram-container > svg .c-grid { stroke: transparent; }
     html[data-preset="classic"][data-theme="light"] .diagram-container > svg [data-node-id] > rect:not(.c-mask) {

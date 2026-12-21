@@ -4,6 +4,12 @@ All notable changes to Agent Nexus are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 follows [Semantic Versioning](https://semver.org/).
 
+## [4.2.1] — 2026-12-21
+
+### Changed
+
+*   Use a solid background for the Classic diagram canvas and its preview in light and dark mode. Exports follow the same setting.
+
 ## [4.2.0] — 2026-12-13
 
 ### Added

@@ -143,7 +143,7 @@ export function webconsultingTheme(html) {
     const tint = dark ? '#21323a' : '#e2f1f6';
     const active = dark ? '#1d4959' : '#cde8f0';
     const vars = {
-      bg: dark ? '#111618' : '#ffffff', grid: line, 'canvas-dot': line,
+      bg: dark ? '#111618' : '#ffffff', grid: line,
       text: ink, 'text-muted': secondary, 'text-dim': muted, 'text-faint': muted,
       panel, 'panel-border': line, 'lane-fill': soft, 'lane-stroke': line,
       arrow: muted, 'arrow-emphasis': petrol, mask: panel,
@@ -168,6 +168,13 @@ export function webconsultingTheme(html) {
       throw new Error('Missing Archify Classic palette for ' + theme);
     }
     html = html.slice(0, start + selector.length) + palette(theme === 'dark') + html.slice(end);
+  }
+  // The viewer also reads the computed background image when exporting a diagram.
+  const canvas = 'html[data-preset="classic"] .diagram-container';
+  html = html.replace(/    \/\* Classic canvas: a quiet dot field[^]*?\*\/\n(?=    html\[data-preset="classic"\] \.diagram-container \{)/, '')
+    .replace(/background:\s*radial-gradient\(circle at 1px 1px,[^;]+?\) 0 0 \/ (?:20px 20px|5px 5px),\s*(?:var\(--panel\)|#ffffff);/g, 'background: var(--panel);');
+  if (!html.includes(canvas + ' {\n      background: var(--panel);') || html.includes('var(--canvas-dot)')) {
+    throw new Error('Check the Archify Classic canvas background');
   }
   return html;
 }

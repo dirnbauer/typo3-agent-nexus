@@ -25,6 +25,8 @@ for (const file of readdirSync(diagrams).filter((name) => name.endsWith('.html')
   test(`${file}: the Classic theme uses the webconsulting palette in both modes`, () => {
     const html = readFileSync(new URL(file, diagrams), 'utf8');
     assert.ok(webconsultingTheme(html) === html);
+    assert.doesNotMatch(html, /radial-gradient\(circle at 1px 1px/);
+    assert.match(html, /\.diagram-container \{\s*background: var\(--panel\);/);
     assert.match(html, /--arrow-emphasis: #145e74;/);
     assert.match(html, /--arrow-emphasis: #74d4ef;/);
   });
