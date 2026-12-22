@@ -308,7 +308,7 @@
     </unit>
     <unit id="catalog.lede">
       <segment>
-        <source>The official A2UI basic catalogue: every component the agent may use, its properties and a live example drawn by the same renderer the playground and the widget use.</source>
+        <source>The official A2UI basic catalogue: every component the agent may use and its properties. Live examples use the same renderer as the playground and widget.</source>
       </segment>
     </unit>
     <unit id="catalog.versions">

@@ -436,7 +436,7 @@
     <unit id="flow.lede">
       <segment state="final">
         <source>The same run the Trusted Surface content element starts: open mandates, the merchant&apos;s checkout, the agent&apos;s closed mandates, every check and both receipts.</source>
-        <target>Derselbe Ablauf, den das Inhaltselement Trusted Surface startet: offene Mandate, der Checkout des Händlers, die geschlossenen Mandate des Agenten, jede Prüfung und beide Belege.</target>
+        <target>Derselbe Ablauf, den das Content-Element Trusted Surface startet: offene Mandate, der Checkout des Händlers, die geschlossenen Mandate des Agenten, jede Prüfung und beide Belege.</target>
       </segment>
     </unit>
     <unit id="flow.scenario">
@@ -1000,7 +1000,7 @@
     <unit id="checkdesc.merchant_checkout">
       <segment state="final">
         <source>The checkout JWT is signed with the merchant key and is the checkout of this session.</source>
-        <target>Das Checkout-JWT ist mit dem Händlerschlüssel signiert und ist der Checkout dieser Sitzung.</target>
+        <target>Das Checkout-JWT ist mit dem Händlerschlüssel signiert und gehört zum Checkout dieser Session.</target>
       </segment>
     </unit>
     <unit id="checkdesc.checkout_hash">

@@ -106,7 +106,7 @@
     <unit id="agui.description">
       <segment state="final">
         <source>An agent run streams as typed events and stops for a person's approval before it writes.</source>
-        <target>Ein Agentenlauf wird als typisierte Ereignisse gestreamt und hält vor dem Schreiben für eine Freigabe an.</target>
+        <target>Ein Agentenlauf streamt typisierte Ereignisse und hält vor jeder Änderung für eine Freigabe an.</target>
       </segment>
     </unit>
     <unit id="agui.console.title">

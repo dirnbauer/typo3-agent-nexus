@@ -10,7 +10,7 @@
     <unit id="playground.lede">
       <segment state="final">
         <source>Describe a form in one line. The agent answers with A2UI messages, and the renderer draws the surface from the official basic catalogue.</source>
-        <target>Beschreiben Sie ein Formular in einem Satz. Der Agent antwortet mit A2UI-Nachrichten, und der Renderer zeichnet die Oberfläche aus dem offiziellen Basiskatalog.</target>
+        <target>Beschreiben Sie ein Formular in einem Satz. Der Agent antwortet mit A2UI-Nachrichten, und der Renderer stellt die Oberfläche aus dem offiziellen Basiskatalog dar.</target>
       </segment>
     </unit>
     <unit id="playground.scripted.title">
@@ -106,7 +106,7 @@
     <unit id="playground.surface.lede">
       <segment state="final">
         <source>The renderer draws the messages with native components. Fill in the form and send it to see the action and the answer.</source>
-        <target>Der Renderer zeichnet die Nachrichten mit nativen Komponenten. Füllen Sie das Formular aus und senden Sie es ab, um die Aktion und die Antwort zu sehen.</target>
+        <target>Der Renderer stellt die Nachrichten mit nativen Komponenten dar. Füllen Sie das Formular aus und senden Sie es ab, um die Aktion und die Antwort zu sehen.</target>
       </segment>
     </unit>
     <unit id="playground.dataModel">
@@ -346,7 +346,7 @@
     <unit id="example.content">
       <segment state="final">
         <source>Content element</source>
-        <target>Inhaltselement</target>
+        <target>Content-Element</target>
       </segment>
     </unit>
     <unit id="example.seo">
@@ -369,8 +369,8 @@
     </unit>
     <unit id="catalog.lede">
       <segment state="final">
-        <source>The official A2UI basic catalogue: every component the agent may use, its properties and a live example drawn by the same renderer the playground and the widget use.</source>
-        <target>Der offizielle A2UI-Basiskatalog: jede Komponente, die der Agent verwenden darf, ihre Eigenschaften und ein Live-Beispiel, gezeichnet vom selben Renderer wie im Playground und im Widget.</target>
+        <source>The official A2UI basic catalogue: every component the agent may use and its properties. Live examples use the same renderer as the playground and widget.</source>
+        <target>Der offizielle A2UI-Basiskatalog: jede Komponente, die der Agent nutzen darf, samt Eigenschaften. Die Live-Beispiele nutzen denselben Renderer wie Playground und Widget.</target>
       </segment>
     </unit>
     <unit id="catalog.versions">

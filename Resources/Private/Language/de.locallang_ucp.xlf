@@ -63,7 +63,7 @@
     </unit>
     <unit id="stats.canceled">
       <segment state="final">
-        <source>Canceled</source>
+        <source>Cancelled</source>
         <target>Abgebrochen</target>
       </segment>
     </unit>
@@ -393,7 +393,7 @@
     </unit>
     <unit id="state.canceled">
       <segment state="final">
-        <source>Canceled</source>
+        <source>Cancelled</source>
         <target>Abgebrochen</target>
       </segment>
     </unit>
@@ -909,7 +909,7 @@
     </unit>
     <unit id="js.notify.canceled.title">
       <segment state="final">
-        <source>Checkout canceled</source>
+        <source>Checkout cancelled</source>
         <target>Checkout abgebrochen</target>
       </segment>
     </unit>

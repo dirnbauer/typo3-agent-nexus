@@ -393,7 +393,7 @@
     </unit>
     <unit id="events.transport.refusal.value">
       <segment>
-        <source>A JSON error and no stream: 400 for malformed input or another major version, 409 for a conflict with the thread, 413 for input that is too large, 429 for too many runs.</source>
+        <source>Returns a JSON error instead of a stream. Status 400 marks malformed input or another major version, 409 a thread conflict. Status 413 means oversized input, 429 too many runs.</source>
       </segment>
     </unit>
     <unit id="events.curl">

@@ -352,7 +352,7 @@
     <unit id="js.result">
       <segment state="final">
         <source>Result: %s</source>
-        <target>Resultat: %s</target>
+        <target>Ergebnis: %s</target>
       </segment>
     </unit>
     <unit id="js.result.simulated">
@@ -424,7 +424,7 @@
     <unit id="events.lede">
       <segment state="final">
         <source>The %s event types of AG-UI 1.0, grouped by family, with their fields and the rules a stream must follow. The event factory, the stream verifier and this page read the same catalogue.</source>
-        <target>Die %s Ereignistypen von AG-UI 1.0, nach Familie gruppiert, mit ihren Feldern und den Regeln, die ein Stream einhalten muss. Die Ereignis-Fabrik, die Stream-Prüfung und diese Seite lesen denselben Katalog.</target>
+        <target>Die %s Ereignistypen von AG-UI 1.0, nach Familie gruppiert, mit ihren Feldern und den Regeln, die ein Stream einhalten muss. Die Event-Factory, die Stream-Prüfung und diese Seite lesen denselben Katalog.</target>
       </segment>
     </unit>
     <unit id="events.transport">
@@ -471,8 +471,8 @@
     </unit>
     <unit id="events.transport.refusal.value">
       <segment state="final">
-        <source>A JSON error and no stream: 400 for malformed input or another major version, 409 for a conflict with the thread, 413 for input that is too large, 429 for too many runs.</source>
-        <target>Ein JSON-Fehler und kein Stream: 400 bei fehlerhafter Eingabe oder einer anderen Hauptversion, 409 bei einem Konflikt mit dem Thread, 413 bei zu großer Eingabe, 429 bei zu vielen Läufen.</target>
+        <source>Returns a JSON error instead of a stream. Status 400 marks malformed input or another major version, 409 a thread conflict. Status 413 means oversized input, 429 too many runs.</source>
+        <target>Liefert einen JSON-Fehler statt eines Streams. Status 400 steht für fehlerhafte Eingaben oder eine andere Hauptversion, 409 für einen Thread-Konflikt. Status 413 steht für zu große Eingaben, 429 für zu viele Läufe.</target>
       </segment>
     </unit>
     <unit id="events.curl">
@@ -514,7 +514,7 @@
     <unit id="events.approval.result">
       <segment state="final">
         <source>Only an approval runs the change. The result comes back as TOOL_CALL_RESULT for the original tool call, then RUN_FINISHED with the outcome success.</source>
-        <target>Nur eine Freigabe führt die Änderung aus. Das Resultat kommt als TOOL_CALL_RESULT zum ursprünglichen Tool-Aufruf zurück, danach RUN_FINISHED mit dem Ergebnis success.</target>
+        <target>Nur eine Freigabe führt die Änderung aus. Das Ergebnis kommt als TOOL_CALL_RESULT zum ursprünglichen Tool-Aufruf zurück, danach RUN_FINISHED mit dem Status success.</target>
       </segment>
     </unit>
     <unit id="events.families">
@@ -718,7 +718,7 @@
     <unit id="event.TOOL_CALL_RESULT">
       <segment state="final">
         <source>The result of a call, as a new tool message.</source>
-        <target>Das Resultat eines Aufrufs als neue Tool-Nachricht.</target>
+        <target>Das Ergebnis eines Aufrufs als neue Tool-Nachricht.</target>
       </segment>
     </unit>
     <unit id="event.REASONING_START">

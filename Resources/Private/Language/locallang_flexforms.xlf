@@ -85,7 +85,7 @@
         <unit id="protocolInfo.sections.endpoints"><segment><source>Endpoints on this site</source></segment></unit>
         <unit id="protocolInfo.sections.howItWorks"><segment><source>How it works</source></segment></unit>
         <unit id="protocolInfo.showFacts.label"><segment><source>Show the live facts row</source></segment></unit>
-        <unit id="protocolInfo.showFacts.description"><segment><source>Numbers read from the services that implement the protocol &#8212; advertised skills, event types, catalog size &#8212; so they stay true as the demo changes.</source></segment></unit>
+        <unit id="protocolInfo.showFacts.description"><segment><source>Numbers read from the services that implement the protocol &#8212; advertised skills, event types, catalogue size &#8212; so they stay true as the demo changes.</source></segment></unit>
 
         <!-- Agent Nexus: Protocol hub -->
         <unit id="hub.sheet"><segment><source>Protocol hub</source></segment></unit>

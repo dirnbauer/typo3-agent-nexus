@@ -10,7 +10,7 @@
     <unit id="console.lede">
       <segment state="final">
         <source>Play a client agent: read the Agent Card, send a message to this site’s agent and follow the task it starts.</source>
-        <target>Spielen Sie einen Client-Agenten: Lesen Sie die Agent Card, schicken Sie dem Agenten dieser Website eine Nachricht und verfolgen Sie die Aufgabe, die er startet.</target>
+        <target>Agieren Sie als Client-Agent: Lesen Sie die Agent Card, senden Sie dem Agenten dieser Website eine Nachricht und verfolgen Sie die gestartete Aufgabe.</target>
       </segment>
     </unit>
     <unit id="console.note.title">
@@ -58,7 +58,7 @@
     <unit id="compose.skill.hint">
       <segment state="final">
         <source>A chosen skill travels in the message metadata as “skill”.</source>
-        <target>Ein gewählter Skill reist in den Metadaten der Nachricht als „skill“ mit.</target>
+        <target>Ein gewählter Skill wird in den Metadaten der Nachricht als „skill“ mitgesendet.</target>
       </segment>
     </unit>
     <unit id="compose.message">
@@ -220,13 +220,13 @@
     <unit id="frames.heading">
       <segment state="final">
         <source>Wire frames</source>
-        <target>Frames auf der Leitung</target>
+        <target>Übertragene Frames</target>
       </segment>
     </unit>
     <unit id="frames.empty">
       <segment state="final">
         <source>Send a message to see every request and frame as it crosses the wire.</source>
-        <target>Senden Sie eine Nachricht, um jede Anfrage und jeden Frame auf der Leitung zu sehen.</target>
+        <target>Senden Sie eine Nachricht, um jede Anfrage und jeden übertragenen Frame zu sehen.</target>
       </segment>
     </unit>
     <unit id="frames.clear">
@@ -772,7 +772,7 @@
     <unit id="endpoints.lede">
       <segment state="final">
         <source>Every address the agent answers on. The same list appears in the “Protocol info” content element.</source>
-        <target>Jede Adresse, unter der der Agent antwortet. Dieselbe Liste zeigt das Inhaltselement „Protocol info“.</target>
+        <target>Jede Adresse, unter der der Agent antwortet. Dieselbe Liste zeigt das Content-Element „Protocol info“.</target>
       </segment>
     </unit>
     <unit id="endpoints.caption">

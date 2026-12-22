@@ -67,7 +67,7 @@
         <unit id="trusted.intro.description"><segment state="final"><source>Shown above the trusted surface.</source><target>Wird über der Trusted Surface angezeigt.</target></segment></unit>
         <unit id="trusted.showMandates.label"><segment state="final"><source>Show the signed mandates</source><target>Signierte Mandate anzeigen</target></segment></unit>
         <unit id="trusted.showMandates.description"><segment state="final"><source>Shows every signed token (SD-JWT) with its claims and disclosures under the result.</source><target>Zeigt jedes signierte Token (SD-JWT) mit seinen Claims und Offenlegungen unter dem Ergebnis.</target></segment></unit>
-        <unit id="trusted.useLlm.label"><segment state="final"><source>Plain-language chain explanation (model)</source><target>Verständliche Ketten-Erklärung (Modell)</target></segment></unit>
+        <unit id="trusted.useLlm.label"><segment state="final"><source>Plain-language chain explanation (model)</source><target>Verständliche Erklärung der Mandatskette (Modell)</target></segment></unit>
         <unit id="trusted.useLlm.description"><segment state="final"><source>Adds a short model-written explanation of the verified mandate chain to the receipt. The mandates and verification are always deterministic. Also requires the AP2 LLM toggle in the extension settings (off by default).</source><target>Fügt dem Beleg eine kurze modellgeschriebene Erklärung der verifizierten Mandatskette hinzu. Mandate und Verifizierung sind stets deterministisch. Erfordert zusätzlich den AP2-LLM-Schalter in den Erweiterungseinstellungen (standardmäßig aus).</target></segment></unit>
 
         <!-- Agent Nexus: Protocol info -->
@@ -85,7 +85,7 @@
         <unit id="protocolInfo.sections.endpoints"><segment state="final"><source>Endpoints on this site</source><target>Endpunkte dieser Website</target></segment></unit>
         <unit id="protocolInfo.sections.howItWorks"><segment state="final"><source>How it works</source><target>So funktioniert es</target></segment></unit>
         <unit id="protocolInfo.showFacts.label"><segment state="final"><source>Show the live facts row</source><target>Zeile mit Live-Kennzahlen anzeigen</target></segment></unit>
-        <unit id="protocolInfo.showFacts.description"><segment state="final"><source>Numbers read from the services that implement the protocol &#8212; advertised skills, event types, catalog size &#8212; so they stay true as the demo changes.</source><target>Zahlen direkt aus den Diensten, die das Protokoll umsetzen &#8212; angebotene Skills, Ereignistypen, Katalogumfang &#8212;, damit sie bei &#196;nderungen der Demo korrekt bleiben.</target></segment></unit>
+        <unit id="protocolInfo.showFacts.description"><segment state="final"><source>Numbers read from the services that implement the protocol &#8212; advertised skills, event types, catalogue size &#8212; so they stay true as the demo changes.</source><target>Zahlen direkt aus den Diensten, die das Protokoll umsetzen &#8212; angebotene Skills, Ereignistypen, Katalogumfang &#8212;, damit sie bei &#196;nderungen der Demo korrekt bleiben.</target></segment></unit>
 
         <!-- Agent Nexus: Protokoll-Hub -->
         <unit id="hub.sheet"><segment><source>Protocol hub</source><target>Protokoll-Hub</target></segment></unit>

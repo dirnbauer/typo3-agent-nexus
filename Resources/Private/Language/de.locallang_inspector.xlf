@@ -418,7 +418,7 @@
     <unit id="run.result">
       <segment state="final">
         <source>Result</source>
-        <target>Resultat</target>
+        <target>Ergebnis</target>
       </segment>
     </unit>
     <unit id="run.state">
