@@ -68,4 +68,10 @@ final readonly class TrafficFilter
             'search' => $this->search,
         ], static fn(string $value): bool => $value !== '');
     }
+
+    /** Used by Fluid templates (`{filter.active}`). */
+    public function isActive(): bool
+    {
+        return $this->toArray() !== [];
+    }
 }
