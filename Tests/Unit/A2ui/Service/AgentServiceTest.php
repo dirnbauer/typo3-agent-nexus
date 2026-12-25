@@ -20,8 +20,8 @@ use Webconsulting\AgentNexus\Shared\Configuration\ExtensionSettings;
 use Webconsulting\AgentNexus\Shared\Llm\LlmGuard;
 use Webconsulting\AgentNexus\Shared\Llm\TruncatedAnswer;
 use Webconsulting\AgentNexus\Shared\Llm\UsageLedger;
-use Webconsulting\AgentNexus\Tests\Unit\A2ui\Fixtures\RecordingUsageLedger;
-use Webconsulting\AgentNexus\Tests\Unit\A2ui\Fixtures\ScriptedLanguageModel;
+use Webconsulting\AgentNexus\Tests\Unit\Shared\Fixtures\RecordingUsageLedger;
+use Webconsulting\AgentNexus\Tests\Unit\Shared\Fixtures\ScriptedLanguageModel;
 
 /**
  * The agent may use a model, but every road leads to a renderable surface:
@@ -83,7 +83,10 @@ final class AgentServiceTest extends UnitTestCase
         self::assertNotContains('Iframe', $types);
         self::assertSame(['event' => ['name' => 'book']], $result->surface->component('send')?->property('action'));
         self::assertNotSame([], array_filter($result->notes, static fn(string $note): bool => str_starts_with($note, 'Repaired: ')));
-        self::assertSame([['protocol' => 'a2ui', 'source' => UsageLedger::SOURCE_BACKEND, 'model' => 'test-model']], $this->ledger->records);
+        self::assertSame(
+            [['protocol' => 'a2ui', 'source' => UsageLedger::SOURCE_BACKEND, 'model' => 'test-model', 'promptTokens' => 100, 'completionTokens' => 50]],
+            $this->ledger->records,
+        );
     }
 
     #[Test]
@@ -137,7 +140,7 @@ final class AgentServiceTest extends UnitTestCase
     #[Test]
     public function publicRequestsGetTheA2uiOutputBudgetNotTheGlobalFallback(): void
     {
-        $model = new ScriptedLanguageModel(['components' => [['id' => 'root', 'component' => 'Text', 'text' => 'Hi']]]);
+        $model = ScriptedLanguageModel::json(['components' => [['id' => 'root', 'component' => 'Text', 'text' => 'Hi']]]);
         $this->agent(model: $model, config: ['llmFrontendEnabled' => true, 'a2uiLlmEnabled' => true, 'llmMaxOutputTokens' => '700'])
             ->generate(new GenerationRequest('a contact form', public: true));
 
@@ -147,7 +150,7 @@ final class AgentServiceTest extends UnitTestCase
     #[Test]
     public function aConfiguredA2uiBudgetIsPassedOn(): void
     {
-        $model = new ScriptedLanguageModel(['components' => []]);
+        $model = ScriptedLanguageModel::json(['components' => []]);
         $this->agent(model: $model, config: ['llmFrontendEnabled' => true, 'a2uiLlmEnabled' => true, 'a2uiLlmMaxOutputTokens' => '2400'])
             ->generate(new GenerationRequest('a contact form', public: true));
 
@@ -169,7 +172,11 @@ final class AgentServiceTest extends UnitTestCase
             ['mode' => 'builtin', 'label' => 'Scripted demo', 'reason' => 'the model answer was cut off at 1600 output tokens'],
             $result->provenance(),
         );
-        self::assertSame([['protocol' => 'a2ui', 'source' => UsageLedger::SOURCE_FRONTEND, 'model' => 'test-model']], $this->ledger->records, 'The spent tokens still count.');
+        self::assertSame(
+            [['protocol' => 'a2ui', 'source' => UsageLedger::SOURCE_FRONTEND, 'model' => 'test-model', 'promptTokens' => 1750, 'completionTokens' => 1600]],
+            $this->ledger->records,
+            'The spent tokens still count.',
+        );
     }
 
     #[Test]
@@ -223,7 +230,7 @@ final class AgentServiceTest extends UnitTestCase
     {
         $extensionConfiguration = self::createStub(ExtensionConfiguration::class);
         $extensionConfiguration->method('get')->willReturn($config);
-        $languageModel = $model instanceof ScriptedLanguageModel ? $model : new ScriptedLanguageModel($model);
+        $languageModel = $model instanceof ScriptedLanguageModel ? $model : ScriptedLanguageModel::json($model);
         $registry = new ComponentRegistry();
 
         return new AgentService(

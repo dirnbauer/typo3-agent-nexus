@@ -6,9 +6,12 @@ namespace Webconsulting\AgentNexus\Agentstack\Controller;
 
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use TYPO3\CMS\Backend\Attribute\AsController;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
+use TYPO3\CMS\Core\Package\Exception\UnknownPackageException;
 use TYPO3\CMS\Core\Package\PackageManager;
 use Webconsulting\AgentNexus\Agentstack\Dto\ProtocolStatus;
 use Webconsulting\AgentNexus\Agentstack\Service\McpServerDetector;
@@ -52,6 +55,7 @@ final readonly class OverviewController
         private PackageManager $packageManager,
         private UriBuilder $uriBuilder,
         private McpServerDetector $mcpServerDetector,
+        private LoggerInterface $logger = new NullLogger(),
     ) {}
 
     public function indexAction(ServerRequestInterface $request): ResponseInterface
@@ -97,7 +101,7 @@ final readonly class OverviewController
     {
         try {
             return $this->packageManager->getPackage('agent_nexus')->getPackageMetaData()->getVersion();
-        } catch (\Throwable) {
+        } catch (UnknownPackageException) {
             return '';
         }
     }
@@ -199,7 +203,8 @@ final readonly class OverviewController
     {
         try {
             return $query();
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger->warning('Agent Nexus overview query failed.', ['exception' => $e::class, 'code' => $e->getCode()]);
             return $fallback;
         }
     }

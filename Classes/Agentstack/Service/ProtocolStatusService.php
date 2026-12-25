@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Webconsulting\AgentNexus\Agentstack\Service;
 
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use TYPO3\CMS\Backend\Routing\UriBuilder as BackendUriBuilder;
 use TYPO3\CMS\Core\SingletonInterface;
 use Webconsulting\AgentNexus\Agentstack\Dto\ProtocolStatus;
@@ -37,6 +39,7 @@ final class ProtocolStatusService implements SingletonInterface
         private readonly BackendUriBuilder $backendUriBuilder,
         private readonly RouteRegistry $routeRegistry,
         private readonly SpecificationVersions $specificationVersions,
+        private readonly LoggerInterface $logger = new NullLogger(),
     ) {}
 
     /**
@@ -116,7 +119,8 @@ final class ProtocolStatusService implements SingletonInterface
     {
         try {
             return (string)$this->backendUriBuilder->buildUriFromRoute($identifier, $parameters);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger->debug('Could not resolve Agent Nexus route "{route}".', ['route' => $identifier, 'exception' => $e::class, 'code' => $e->getCode()]);
             return '';
         }
     }
@@ -131,7 +135,8 @@ final class ProtocolStatusService implements SingletonInterface
     {
         try {
             return $query();
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger->warning('Agent Nexus status query failed.', ['exception' => $e::class, 'code' => $e->getCode()]);
             return $fallback;
         }
     }

@@ -257,29 +257,6 @@ final readonly class LlmClient implements LanguageModel, SingletonInterface
     }
 
     /**
-     * Instance-wide nr-llm spend for a date range (all consumers, not just
-     * Agent Nexus). Null when unavailable.
-     */
-    #[\Override]
-    public function getInstanceCost(\DateTimeInterface $from, \DateTimeInterface $to): ?float
-    {
-        if (!$this->isAvailable()) {
-            return null;
-        }
-        $serviceClass = \Netresearch\NrLlm\Service\UsageAnalyticsService::class;
-        if (!class_exists($serviceClass)) {
-            return null;
-        }
-        try {
-            $analytics = GeneralUtility::makeInstance($serviceClass);
-            $totals = $analytics->getKpiTotals($from, $to);
-            return is_numeric($totals['cost'] ?? null) ? (float)$totals['cost'] : null;
-        } catch (\Throwable) {
-            return null;
-        }
-    }
-
-    /**
      * @return CompletionServiceInterface
      */
     private function completionService(): object

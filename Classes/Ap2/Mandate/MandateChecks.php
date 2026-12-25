@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Webconsulting\AgentNexus\Ap2\Mandate;
 
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
+use Webconsulting\AgentNexus\Ap2\Crypto\CryptoException;
 use Webconsulting\AgentNexus\Ap2\Crypto\Jcs;
 use Webconsulting\AgentNexus\Ap2\Crypto\Json;
 
@@ -77,7 +78,7 @@ final class MandateChecks
     {
         try {
             return Jcs::canonicalize($a) === Jcs::canonicalize($b);
-        } catch (\Throwable) {
+        } catch (CryptoException) {
             return false;
         }
     }

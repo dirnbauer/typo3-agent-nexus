@@ -54,7 +54,7 @@ final class CacheChallenges implements Challenges, SingletonInterface
     {
         try {
             return $this->cacheManager->getCache(self::CACHE);
-        } catch (\Throwable) {
+        } catch (\Exception) {
             return null;
         }
     }

@@ -23,6 +23,8 @@ use Webconsulting\AgentNexus\Shared\Traffic\Channel;
 use Webconsulting\AgentNexus\Shared\Traffic\TrafficRecorder;
 use Webconsulting\AgentNexus\Shared\Traffic\TrafficRedactor;
 use Webconsulting\AgentNexus\Shared\Traffic\TrafficRepository;
+use Webconsulting\AgentNexus\Tests\Unit\Shared\Fixtures\RecordingUsageLedger;
+use Webconsulting\AgentNexus\Tests\Unit\Shared\Fixtures\ScriptedLanguageModel;
 use Webconsulting\AgentNexus\Ucp\Agent\AgentInput;
 use Webconsulting\AgentNexus\Ucp\Agent\AgentSession;
 use Webconsulting\AgentNexus\Ucp\Agent\Rationale;
@@ -99,7 +101,7 @@ final class UcpStack
         );
         $this->profileBuilder = new ProfileBuilder($this->payments);
         $this->profiles = new ProfileEndpoint($this->profileBuilder);
-        $this->model = $model ?? new ScriptedLanguageModel();
+        $this->model = $model ?? ScriptedLanguageModel::unavailable();
         $this->ledger = new RecordingUsageLedger();
         $redactor = new TrafficRedactor();
         $recorder = new TrafficRecorder($this->settings, $redactor, new TrafficRepository(new ConnectionPool()), $logger);

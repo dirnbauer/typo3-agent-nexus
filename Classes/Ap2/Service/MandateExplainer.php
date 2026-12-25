@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Webconsulting\AgentNexus\Ap2\Service;
 
 use Psr\Http\Message\ServerRequestInterface;
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use Webconsulting\AgentNexus\Shared\Http\PluginSettings;
 use Webconsulting\AgentNexus\Shared\Http\RateLimiter;
 use Webconsulting\AgentNexus\Shared\Llm\LanguageModel;
@@ -34,6 +36,7 @@ final readonly class MandateExplainer
         private LanguageModel $model,
         private UsageLedger $ledger,
         private RateLimiter $rateLimiter,
+        private LoggerInterface $logger = new NullLogger(),
     ) {}
 
     /**
@@ -70,7 +73,8 @@ final readonly class MandateExplainer
             // No explanation beats half of one; the spend still counts.
             $this->ledger->record('ap2', UsageLedger::SOURCE_FRONTEND, $truncated->model, $truncated->promptTokens, $truncated->completionTokens, $truncated->cost);
             return null;
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger->warning('AP2 mandate explanation failed.', ['exception' => $e::class, 'code' => $e->getCode()]);
             return null;
         }
         $text = trim($completion['text']);

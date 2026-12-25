@@ -9,7 +9,7 @@ use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 use Webconsulting\AgentNexus\Shared\Llm\TruncatedAnswer;
 use Webconsulting\AgentNexus\Shared\Store\ProtocolObject;
 use Webconsulting\AgentNexus\Shared\Traffic\TrafficRedactor;
-use Webconsulting\AgentNexus\Tests\Unit\Ucp\Fixtures\ScriptedLanguageModel;
+use Webconsulting\AgentNexus\Tests\Unit\Shared\Fixtures\ScriptedLanguageModel;
 use Webconsulting\AgentNexus\Tests\Unit\Ucp\Fixtures\UcpStack;
 use Webconsulting\AgentNexus\Ucp\Agent\PendingApproval;
 use Webconsulting\AgentNexus\Ucp\Agent\ShoppingAgent;
@@ -322,8 +322,8 @@ final class ShoppingAgentTest extends UnitTestCase
     public function aModelMayExplainButNeverInventANumber(): void
     {
         $configuration = ['llmFrontendEnabled' => '1', 'ucpLlmEnabled' => '1'];
-        $honest = new UcpStack(configuration: $configuration, model: new ScriptedLanguageModel(true, 'You run one site, so the Pro licence fits. It costs €49.00 per month.'));
-        $inventive = new UcpStack(configuration: $configuration, model: new ScriptedLanguageModel(true, 'Pro fits you. Today it costs only €39.'));
+        $honest = new UcpStack(configuration: $configuration, model: ScriptedLanguageModel::text('You run one site, so the Pro licence fits. It costs €49.00 per month.'));
+        $inventive = new UcpStack(configuration: $configuration, model: ScriptedLanguageModel::text('Pro fits you. Today it costs only €39.'));
 
         $told = $honest->runAgent($this->input('t-1', 'r-1'), modelAllowed: true);
         $refused = $inventive->runAgent($this->input('t-1', 'r-1'), modelAllowed: true);
@@ -343,7 +343,7 @@ final class ShoppingAgentTest extends UnitTestCase
     public function aRationaleCutOffAtTheOutputLimitIsScriptedAndSaysWhy(): void
     {
         $configuration = ['llmFrontendEnabled' => '1', 'ucpLlmEnabled' => '1', 'llmMaxOutputTokens' => '700'];
-        $stack = new UcpStack(configuration: $configuration, model: new ScriptedLanguageModel(true, '', new TruncatedAnswer(160, 120, 160, null, 'test-model')));
+        $stack = new UcpStack(configuration: $configuration, model: ScriptedLanguageModel::text('', new TruncatedAnswer(160, 120, 160, null, 'test-model')));
 
         $events = $stack->runAgent($this->input('t-1', 'r-1'), modelAllowed: true);
 

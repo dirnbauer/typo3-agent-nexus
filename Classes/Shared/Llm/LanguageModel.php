@@ -55,7 +55,4 @@ interface LanguageModel
 
     /** Rough token count for text a streamed answer did not report usage for. */
     public function estimateTokens(string $text): int;
-
-    /** Instance-wide model spend in a date range (every consumer), or null when unknown. */
-    public function getInstanceCost(\DateTimeInterface $from, \DateTimeInterface $to): ?float;
 }

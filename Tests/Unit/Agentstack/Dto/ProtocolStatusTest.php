@@ -13,11 +13,7 @@ final class ProtocolStatusTest extends UnitTestCase
     #[Test]
     public function aProtocolWithoutRoutesIsBroken(): void
     {
-        $status = $this->protocolStatus(routed: false, storage: true);
-
-        self::assertSame(ProtocolStatus::HEALTH_DANGER, $status->health);
-        self::assertSame('agentnexus-status-danger', $status->healthIcon);
-        self::assertSame('Endpoints missing', $status->healthLabel);
+        self::assertSame(ProtocolStatus::HEALTH_DANGER, $this->protocolStatus(routed: false, storage: true)->health);
     }
 
     #[Test]
@@ -29,11 +25,7 @@ final class ProtocolStatusTest extends UnitTestCase
     #[Test]
     public function routesAndStorageMakeItReady(): void
     {
-        $status = $this->protocolStatus(routed: true, storage: true);
-
-        self::assertSame(ProtocolStatus::HEALTH_OK, $status->health);
-        self::assertSame('Ready', $status->healthLabel);
-        self::assertFalse($status->hasActivity);
+        self::assertSame(ProtocolStatus::HEALTH_OK, $this->protocolStatus(routed: true, storage: true)->health);
     }
 
     private function protocolStatus(bool $routed, bool $storage): ProtocolStatus

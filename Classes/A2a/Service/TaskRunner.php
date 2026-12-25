@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Webconsulting\AgentNexus\A2a\Service;
 
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use Webconsulting\AgentNexus\A2a\Protocol\Artifact;
 use Webconsulting\AgentNexus\A2a\Protocol\Ids;
 use Webconsulting\AgentNexus\A2a\Protocol\Message;
@@ -39,6 +41,7 @@ final readonly class TaskRunner
         private SkillCatalog $skills,
         private LanguageModel $languageModel,
         private UsageLedger $usageLedger,
+        private LoggerInterface $logger = new NullLogger(),
     ) {}
 
     public function plan(Task $task, Message $incoming, bool $resuming, CallContext $context): TurnPlan
@@ -149,7 +152,8 @@ final readonly class TaskRunner
         } catch (TruncatedAnswer $truncated) {
             $this->recordTruncated($truncated, $context);
             return ['fallback' => $truncated->reason()];
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger->warning('A2A model routing failed; falling back to keyword routing.', ['exception' => $e::class, 'code' => $e->getCode()]);
             return null;
         }
         $this->recordUsage($completion, $context);
@@ -198,7 +202,8 @@ final readonly class TaskRunner
                 // Half a deliverable is no deliverable: the script answers, and says why.
                 $this->recordTruncated($truncated, $context);
                 $fallback = $truncated->reason();
-            } catch (\Throwable) {
+            } catch (\Throwable $e) {
+                $this->logger->warning('A2A model deliverable failed; falling back to scripted output.', ['skill' => $skillId, 'exception' => $e::class, 'code' => $e->getCode()]);
                 $text = null;
             }
         }

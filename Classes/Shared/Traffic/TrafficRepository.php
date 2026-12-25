@@ -42,18 +42,6 @@ final class TrafficRepository implements SingletonInterface
     }
 
     /**
-     * @return list<array<string, mixed>>
-     */
-    public function findPage(TrafficFilter $filter, int $limit, int $offset): array
-    {
-        $queryBuilder = $this->listQuery($filter)
-            ->setMaxResults($limit)
-            ->setFirstResult($offset);
-
-        return array_values($queryBuilder->executeQuery()->fetchAllAssociative());
-    }
-
-    /**
      * The list query, newest first, for core's QueryBuilderPaginator.
      */
     public function listQuery(TrafficFilter $filter): QueryBuilder

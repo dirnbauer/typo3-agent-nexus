@@ -7,14 +7,40 @@ services:
   Webconsulting\AgentNexus\:
     resource: '../Classes/*'
     exclude:
-      # Value objects, built by hand, never injected.
+      # Value objects, DTOs, enums, exceptions and pure protocol helpers — built by hand, never injected.
+      - '../Classes/A2a/Protocol/*'
       - '../Classes/A2ui/Domain/Model/*'
+      - '../Classes/Agentstack/Dto/*'
+      - '../Classes/Agui/Protocol/*'
+      - '../Classes/Ap2/Mandate/ChainResult.php'
+      - '../Classes/Ap2/Mandate/Check.php'
+      - '../Classes/Ap2/Mandate/CheckLog.php'
+      - '../Classes/Ap2/Mandate/CheckType.php'
+      - '../Classes/Ap2/Mandate/ConstraintType.php'
+      - '../Classes/Ap2/Mandate/ErrorCode.php'
+      - '../Classes/Ap2/Mandate/LineItemMatcher.php'
+      - '../Classes/Ap2/Mandate/MandateChecks.php'
+      - '../Classes/Ap2/Mandate/MandateContent.php'
+      - '../Classes/Ap2/Mandate/MandateSchema.php'
+      - '../Classes/Ap2/Mandate/MandateType.php'
+      - '../Classes/Ap2/Mandate/MandateUsage.php'
+      - '../Classes/Ap2/Mandate/Money.php'
+      - '../Classes/Ap2/Mandate/Receipt.php'
+      - '../Classes/Ap2/Mandate/Verdict.php'
+      - '../Classes/Ap2/Mandate/VerificationContext.php'
       - '../Classes/Shared/Http/Api/Route.php'
       - '../Classes/Shared/Http/Api/RouteMatch.php'
       - '../Classes/Shared/Store/ProtocolObject.php'
       - '../Classes/Shared/Store/ObjectFilter.php'
       - '../Classes/Shared/Traffic/TrafficCapture.php'
       - '../Classes/Shared/Traffic/TrafficFilter.php'
+      - '../Classes/Ucp/Checkout/CheckoutRecord.php'
+      - '../Classes/Ucp/Checkout/CheckoutResult.php'
+      - '../Classes/Ucp/Checkout/IdempotencyRecord.php'
+      - '../Classes/Ucp/Checkout/IdempotencyUnavailable.php'
+      - '../Classes/Ucp/Checkout/InvalidRequest.php'
+      - '../Classes/Ucp/Checkout/Messages.php'
+      - '../Classes/Ucp/Checkout/Money.php'
 
   # Route handlers, backend controllers and AJAX targets declare themselves
   # public (#[AsController], #[Autoconfigure(public: true)]); the middlewares

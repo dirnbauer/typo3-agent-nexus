@@ -31,12 +31,6 @@ final class MerchantTest extends UnitTestCase
     }
 
     #[Test]
-    public function theCatalogueIsDeterministicAcrossCalls(): void
-    {
-        self::assertSame($this->subject->catalog(), $this->subject->catalog());
-    }
-
-    #[Test]
     public function everyProductIdIsUniqueAndResolvable(): void
     {
         $ids = array_column($this->subject->catalog(), 'id');

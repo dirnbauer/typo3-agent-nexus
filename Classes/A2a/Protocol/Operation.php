@@ -64,15 +64,6 @@ enum Operation: string
         return $this === self::SendStreamingMessage || $this === self::SubscribeToTask;
     }
 
-    public function isPushNotificationConfig(): bool
-    {
-        return match ($this) {
-            self::CreateTaskPushNotificationConfig, self::GetTaskPushNotificationConfig,
-            self::ListTaskPushNotificationConfigs, self::DeleteTaskPushNotificationConfig => true,
-            default => false,
-        };
-    }
-
     /** The operation behind a JSON-RPC method name in the given version. */
     public static function fromMethod(string $method, ProtocolVersion $version): ?self
     {

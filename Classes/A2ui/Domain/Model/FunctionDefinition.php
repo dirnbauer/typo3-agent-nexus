@@ -30,12 +30,6 @@ final readonly class FunctionDefinition
         $this->arguments = $indexed;
     }
 
-    /** Whether the function decides if a value is valid (a check). */
-    public function isValidation(): bool
-    {
-        return $this->returnType === 'boolean' || $this->returnType === 'validationResult';
-    }
-
     /**
      * @return array{name: string, returnType: string, arguments: list<array{name: string, type: string, required: bool, values?: list<string>, default?: string|int|float|bool, minimum?: int}>, oneOfRequired?: list<string>}
      */

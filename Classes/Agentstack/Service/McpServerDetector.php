@@ -67,7 +67,8 @@ final readonly class McpServerDetector
                 // A package that states no version gets "1.0.0+no-version-set" from TYPO3.
                 $version = $metaData->getBuild() === 'no-version-set' ? '' : (string)$metaData->getVersion();
             }
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger->debug('Could not determine MCP server version.', ['exception' => $e::class, 'code' => $e->getCode()]);
             return '';
         }
         return ltrim($version, 'v');
@@ -105,7 +106,8 @@ final readonly class McpServerDetector
         }
         try {
             return (string)$this->uriBuilder->buildUriFromRoute(self::MODULE);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->logger->debug('Could not build MCP server module URI.', ['module' => self::MODULE, 'exception' => $e::class, 'code' => $e->getCode()]);
             return '';
         }
     }

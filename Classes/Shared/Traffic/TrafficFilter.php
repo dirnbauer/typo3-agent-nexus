@@ -68,9 +68,4 @@ final readonly class TrafficFilter
             'search' => $this->search,
         ], static fn(string $value): bool => $value !== '');
     }
-
-    public function isActive(): bool
-    {
-        return $this->toArray() !== [];
-    }
 }

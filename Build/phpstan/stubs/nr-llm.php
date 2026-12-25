@@ -114,12 +114,4 @@ namespace Netresearch\NrLlm\Service {
          */
         public function streamChat(array $messages, ?ChatOptions $options = null): \Generator;
     }
-
-    class UsageAnalyticsService
-    {
-        /**
-         * @return array<string, mixed>
-         */
-        public function getKpiTotals(\DateTimeInterface $from, \DateTimeInterface $to): array {}
-    }
 }
